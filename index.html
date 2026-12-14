@@ -3,14 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Souvik Ganguly | Quantitative Researcher & Quantum Computing</title>
-  <!-- Tailwind CSS via CDN for zero-build GitHub Pages deployment -->
+  <title>Souvik Ganguly | Quantitative Research, Economics & Quantum Optimization</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
   <script>
     tailwind.config = {
       theme: {
@@ -20,64 +17,43 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            void: '#0a0e17',
-            surface: '#111827',
-            surfaceLight: '#1e293b',
-            quantum: '#00f5d4',
-            quant: '#f59e0b',
-            econ: '#818cf8',
-          },
-          animation: {
-            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'float': 'float 6s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-8px)' },
+            quant: {
+              bg: '#060911',
+              surface: '#0d1322',
+              border: '#1b2640',
+              emerald: '#10b981',
+              cyan: '#06b6d4',
+              violet: '#8b5cf6',
+              amber: '#f59e0b',
+              rose: '#f43f5e'
             }
           }
         }
       }
-    }
+    };
   </script>
-
   <style>
-    /* Custom scrollbar & subtle utility styles */
     body {
-      background-color: #0a0e17;
+      background-color: #060911;
       color: #e2e8f0;
       overflow-x: hidden;
     }
-
-    ::-webkit-scrollbar {
-      width: 8px;
+    .grid-bg {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(27, 38, 64, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 38, 64, 0.35) 1px, transparent 1px);
     }
-    ::-webkit-scrollbar-track {
-      background: #0a0e17;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #00f5d4;
-    }
-
     .glass-card {
-      background: rgba(17, 24, 39, 0.72);
+      background: rgba(13, 19, 34, 0.78);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(30, 41, 59, 0.85);
+      transition: all 0.25s ease;
     }
-
     .glass-card:hover {
-      border-color: rgba(0, 245, 212, 0.35);
-      box-shadow: 0 10px 30px -10px rgba(0, 245, 212, 0.12);
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 10px 30px -15px rgba(6, 182, 212, 0.2);
     }
-
-    /* Custom Range Sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -92,1280 +68,1146 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      margin-top: -5px;
       height: 16px;
       width: 16px;
       border-radius: 50%;
-      background: #00f5d4;
-      box-shadow: 0 0 10px rgba(0, 245, 212, 0.7);
-      transition: transform 0.15s ease;
+      background: #06b6d4;
+      margin-top: -5px;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
     }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-    }
-
-    input[type="range"].amber-slider::-webkit-slider-thumb {
-      background: #f59e0b;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
-    }
-
-    /* Wavefunction collapse animation effect */
     .collapsed-mode {
-      --glow-color: #f59e0b;
+      filter: hue-rotate(42deg) contrast(1.06);
     }
-    .collapsed-mode .quantum-accent {
-      color: #f59e0b !important;
+    ::-webkit-scrollbar {
+      width: 8px;
     }
-    .collapsed-mode .quantum-border {
-      border-color: rgba(245, 158, 11, 0.4) !important;
+    ::-webkit-scrollbar-track {
+      background: #060911;
     }
-
-    /* Subtle grid background */
-    .bg-grid {
-      background-size: 40px 40px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
     }
   </style>
 </head>
+<body class="grid-bg font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
-<body class="bg-grid font-sans antialiased selection:bg-quantum selection:text-void">
+  <!-- Particle Canvas Background -->
+  <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
 
-  <!-- Toast Notification Box (Replaces alert() cleanly) -->
-  <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="glass-card border-quantum/50 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-mono">
-      <span id="toast-icon" class="text-quantum text-base">⚡</span>
-      <span id="toast-message" class="text-slate-100">Notification</span>
-    </div>
-  </div>
-
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-void/80 backdrop-blur-md">
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#060911]/85 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Brand / Terminal Prompt -->
-      <a href="#hero" class="flex items-center gap-2 font-mono text-sm sm:text-base font-semibold tracking-tight group">
-        <span class="text-quantum quantum-accent">souvik@quant</span>
-        <span class="text-slate-500">:</span>
-        <span class="text-quant">~/portfolio</span>
-        <span class="inline-block w-2 h-4 bg-quantum animate-pulse ml-0.5"></span>
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-cyan-500/40 flex items-center justify-center font-mono text-cyan-400 font-bold text-sm group-hover:scale-105 transition">
+          |ψ⟩
+        </div>
+        <span class="font-mono font-semibold text-slate-100 tracking-tight">
+          souvik<span class="text-cyan-400">.quant</span>
+        </span>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#quantum-lab" class="hover:text-quantum transition-colors flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-quantum"></span>Quantum Lab
-        </a>
-        <a href="#experience" class="hover:text-quant transition-colors">Experience & Edu</a>
-        <a href="#projects" class="hover:text-quantum transition-colors">Research & Code</a>
-        <a href="#skills" class="hover:text-econ transition-colors">Tech Stack</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-400 font-mono">
+        <a href="#quantum-lab" class="hover:text-cyan-400 transition">01. QAOA Lab</a>
+        <a href="#experience" class="hover:text-emerald-400 transition">02. Alpha Research</a>
+        <a href="#projects" class="hover:text-violet-400 transition">03. NLP & Econometrics</a>
+        <a href="#education" class="hover:text-amber-400 transition">04. Education</a>
       </nav>
 
-      <!-- Interactive Wavefunction Collapse Easter Egg Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="collapse-btn" onclick="toggleWavefunction()"
-          title="Measure quantum state |ψ⟩ to collapse superposition"
-          class="px-3 py-1.5 rounded-lg font-mono text-xs font-medium border border-quantum/40 bg-quantum/10 text-quantum hover:bg-quantum/20 transition-all flex items-center gap-1.5 cursor-pointer">
-          <span id="state-ket">|ψ⟩ Superposition</span>
+      <div class="flex items-center gap-3">
+        <button id="wavefunction-btn" title="Collapse or restore quantum superposition theme" class="px-3 py-1.5 rounded-md border border-violet-500/40 bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 font-mono text-xs flex items-center gap-1.5 transition">
+          <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse" id="wf-dot"></span>
+          <span id="wf-label">|ψ⟩ Superposition</span>
         </button>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-surfaceLight" aria-label="Toggle Menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+        <a href="https://github.com/Wrick2034" target="_blank" rel="noopener noreferrer" class="p-2 rounded-md border border-slate-800 bg-slate-900/60 hover:border-slate-600 text-slate-300 transition" aria-label="GitHub">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
       </div>
-    </div>
-
-    <!-- Mobile Dropdown Nav -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-surface px-4 py-3 space-y-2 font-mono text-sm">
-      <a href="#quantum-lab" onclick="toggleMobileMenu()" class="block py-2 text-quantum">01. Quantum Portfolio Lab</a>
-      <a href="#experience" onclick="toggleMobileMenu()" class="block py-2 text-slate-300">02. Experience & Education</a>
-      <a href="#projects" onclick="toggleMobileMenu()" class="block py-2 text-slate-300">03. Research & Engineering</a>
-      <a href="#skills" onclick="toggleMobileMenu()" class="block py-2 text-slate-300">04. Technical Matrix</a>
     </div>
   </header>
 
-  <!-- Live Alpha & Quantum Ticker Banner -->
-  <div class="border-b border-white/5 bg-surface/60 py-1.5 overflow-hidden font-mono text-xs text-slate-400">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-4 overflow-x-auto whitespace-nowrap">
-        <span class="text-quantum font-semibold">● LIVE QUANT TELEMETRY</span>
-        <span>ALPHA_SHARPE: <strong class="text-quant">2.30</strong></span>
-        <span>ANN_RETURN: <strong class="text-emerald-400">+16.0%</strong></span>
-        <span>QAOA_DEPTH: <strong class="text-quantum" id="ticker-depth">p=3</strong></span>
-        <span>HINDI_GPT_BPC: <strong class="text-econ">1.74</strong></span>
-      </div>
-      <div class="hidden sm:block text-slate-500">
-        IIT Delhi · IIT Madras · WorldQuant
-      </div>
-    </div>
-  </div>
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-24">
 
-  <!-- HERO SECTION -->
-  <section id="hero" class="relative min-h-[88vh] flex items-center py-16 sm:py-24 overflow-hidden">
-    <!-- Interactive Quantum/Alpha Canvas Background -->
-    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-auto opacity-75"></canvas>
-
-    <!-- Gradient Vignette Overlay -->
-    <div class="absolute inset-0 bg-gradient-to-b from-void/30 via-transparent to-void pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        
-        <!-- Left Intro Copy -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surfaceLight/80 border border-white/10 font-mono text-xs text-quantum">
-            <span class="w-2 h-2 rounded-full bg-quantum animate-ping"></span>
-            <span>Quantitative Research × Econometrics × Quantum NLP</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-tight">
-            Hi, I’m <span class="text-transparent bg-clip-text bg-gradient-to-r from-quantum via-teal-200 to-quant">Souvik Ganguly</span>.
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-            Quantitative Research Consultant at <span class="text-quant font-medium">WorldQuant</span> and M.Sc. Economics candidate at <span class="text-white font-medium">IIT Delhi</span> (with a BS in Data Science from <span class="text-white font-medium">IIT Madras</span>). I build statistical alpha signals, fine-tune LLMs on Indian legislative monetary policy, and explore combinatorial portfolio optimization on quantum circuits.
-          </p>
-
-          <!-- Interactive Terminal Prompt Input -->
-          <div class="glass-card rounded-xl p-3.5 max-w-xl font-mono text-xs sm:text-sm">
-            <div class="flex items-center justify-between text-slate-500 pb-2 mb-2 border-b border-white/5">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-                <span class="ml-2 text-xs">interactive_shell.sh</span>
-              </div>
-              <span class="text-[11px] text-slate-500">try: help, alpha, quantum, thesis</span>
-            </div>
-            <div id="terminal-output" class="text-slate-300 mb-2 min-h-[22px]">
-              <span class="text-quantum">→</span> Ready. Type a command or click a pill below to inspect my profile.
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-quant font-bold">$</span>
-              <input id="terminal-input" type="text" placeholder="enter command (e.g., alpha, quantum, contact)..."
-                class="bg-transparent border-none outline-none text-white w-full placeholder-slate-600 font-mono text-xs sm:text-sm"
-                onkeydown="handleTerminalKey(event)" />
-              <button onclick="runTerminalCommand()" class="px-2.5 py-1 rounded bg-white/10 hover:bg-quantum hover:text-void text-xs font-semibold transition-colors">
-                Run
-              </button>
-            </div>
-            <!-- Quick Command Pills -->
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-2 border-t border-white/5">
-              <button onclick="execCmd('alpha')" class="px-2 py-0.5 rounded bg-quant/10 text-quant border border-quant/20 hover:bg-quant/20 text-[11px] transition-colors">./run_alpha.py</button>
-              <button onclick="execCmd('quantum')" class="px-2 py-0.5 rounded bg-quantum/10 text-quantum border border-quantum/20 hover:bg-quantum/20 text-[11px] transition-colors">./qaoa_sim.py</button>
-              <button onclick="execCmd('thesis')" class="px-2 py-0.5 rounded bg-econ/10 text-econ border border-econ/20 hover:bg-econ/20 text-[11px] transition-colors">cat rbi_lmpi.md</button>
-              <button onclick="execCmd('education')" class="px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 text-[11px] transition-colors">whoami --edu</button>
-            </div>
-          </div>
-
-          <!-- Social & Contact Action Links -->
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="https://github.com/Wrick2034" target="_blank" rel="noopener noreferrer"
-              class="px-4 py-2.5 rounded-xl bg-white text-void font-semibold text-sm hover:bg-quantum transition-colors flex items-center gap-2 shadow-lg">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
-              GitHub (@Wrick2034)
-            </a>
-
-            <a href="https://www.linkedin.com/search/results/all/?keywords=Souvik%20Ganguly%20IIT%20Delhi" target="_blank" rel="noopener noreferrer"
-              class="px-4 py-2.5 rounded-xl glass-card hover:border-quantum/50 text-white font-medium text-sm flex items-center gap-2">
-              <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              LinkedIn
-            </a>
-
-            <button onclick="copyContact('souvikganguly2034@gmail.com', 'Email')"
-              class="px-3.5 py-2.5 rounded-xl glass-card hover:border-quant/50 text-slate-200 text-sm font-mono flex items-center gap-2 cursor-pointer">
-              <span class="text-quant">✉</span>
-              <span class="hidden sm:inline">souvikganguly2034@gmail.com</span>
-              <span class="sm:hidden">Email</span>
-            </button>
-
-            <button onclick="copyContact('+91-9987886396', 'Phone')"
-              class="px-3.5 py-2.5 rounded-xl glass-card hover:border-quantum/50 text-slate-200 text-sm font-mono flex items-center gap-2 cursor-pointer">
-              <span class="text-quantum">☏</span>
-              <span>+91-9987886396</span>
-            </button>
-          </div>
+    <!-- HERO SECTION -->
+    <section class="grid lg:grid-cols-12 gap-8 items-center pt-4">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 font-mono text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          IIT Delhi (M.Sc. Econ) • IIT Madras (BS DS) • WorldQuant Consultant
         </div>
 
-        <!-- Right Interactive Bloch / Quantum State Card -->
-        <div class="lg:col-span-5">
-          <div class="glass-card rounded-2xl p-6 relative overflow-hidden animate-float">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <span class="text-xs font-mono uppercase tracking-wider text-quantum">Featured Research</span>
-                <h2 class="text-lg font-bold text-white">Quantum Portfolio Optimization</h2>
-              </div>
-              <span class="px-2.5 py-1 rounded-md bg-quantum/10 border border-quantum/30 font-mono text-xs text-quantum">
-                QAOA / QUBO
-              </span>
-            </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+          Souvik Ganguly
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-400 text-2xl sm:text-3xl lg:text-4xl mt-2 font-semibold">
+            Quantitative Research, Econometrics & Quantum Computing
+          </span>
+        </h1>
 
-            <!-- Interactive SVG Bloch-style Quantum State Visualizer -->
-            <div class="bg-void/80 rounded-xl p-4 border border-white/5 mb-4 flex flex-col items-center">
-              <svg id="bloch-svg" viewBox="0 0 260 190" class="w-full max-w-[260px] h-auto">
-                <defs>
-                  <radialGradient id="sphereGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.18" />
-                    <stop offset="100%" stop-color="#0a0e17" stop-opacity="0.0" />
-                  </radialGradient>
-                </defs>
-                <!-- Outer Quantum Sphere -->
-                <circle cx="130" cy="95" r="72" fill="url(#sphereGrad)" stroke="rgba(0,245,212,0.35)" stroke-width="1.2" />
-                <!-- Equator Ellipse -->
-                <ellipse cx="130" cy="95" rx="72" ry="22" fill="none" stroke="rgba(255,255,255,0.18)" stroke-dasharray="3 3" />
-                <!-- Meridian Ellipse -->
-                <ellipse cx="130" cy="95" rx="24" ry="72" fill="none" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3" />
-                <!-- Z Axis -->
-                <line x1="130" y1="15" x2="130" y2="175" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
-                <text x="135" y="22" fill="#00f5d4" font-family="JetBrains Mono" font-size="10">|0⟩ Min Risk</text>
-                <text x="135" y="176" fill="#f59e0b" font-family="JetBrains Mono" font-size="10">|1⟩ Max Alpha</text>
-                <!-- State Vector Arrow -->
-                <line id="state-vector-line" x1="130" y1="95" x2="176" y2="52" stroke="#00f5d4" stroke-width="2.5" stroke-linecap="round" />
-                <circle id="state-vector-dot" cx="176" cy="52" r="5" fill="#f59e0b" />
-              </svg>
-              <div class="w-full flex justify-between text-[11px] font-mono text-slate-400 mt-1 px-2">
-                <span>Hamiltonian: H_C + H_M</span>
-                <span id="ket-amplitudes" class="text-quantum">|ψ⟩ = 0.71|10110⟩ + ...</span>
-              </div>
-            </div>
-
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-              Formulating Markowitz Mean-Variance portfolio selection as a Quadratic Unconstrained Binary Optimization (QUBO) problem mapped onto an Ising spin Hamiltonian—benchmarked with QAOA & VQE.
-            </p>
-
-            <a href="#quantum-lab" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-quantum/20 to-quant/20 hover:from-quantum/30 hover:to-quant/30 border border-quantum/40 text-white font-mono text-xs font-semibold flex items-center justify-center gap-2 transition-all">
-              <span>Launch Interactive QAOA Simulator</span>
-              <span>↓</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE QUANTUM PORTFOLIO OPTIMIZER PLAYGROUND -->
-  <section id="quantum-lab" class="py-20 border-t border-white/5 relative">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      
-      <!-- Section Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-        <div>
-          <div class="inline-flex items-center gap-2 font-mono text-xs text-quantum mb-2">
-            <span>01 // QUANTUM COMPUTING TERM PAPER PLAYGROUND</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Interactive QAOA Portfolio Optimizer
-          </h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
-            Tune the QUBO risk-aversion penalty (<span class="font-mono text-quant">λ</span>) and QAOA quantum circuit parameters (<span class="font-mono text-quantum">β, p</span>) across 5 assets to observe how quantum interference amplifies high-Sharpe portfolio bitstrings.
-          </p>
-        </div>
-
-        <!-- Term Paper Modal / Drawer Trigger -->
-        <button onclick="togglePaperModal()" class="self-start md:self-auto px-4 py-2.5 rounded-xl glass-card border-quantum/40 hover:bg-quantum/10 text-quantum font-mono text-xs font-semibold flex items-center gap-2 cursor-pointer">
-          <span>📄 Read Term Paper Abstract & Formulation</span>
-        </button>
-      </div>
-
-      <!-- Main Interactive Lab Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Left Controls & Asset Universe (5 cols) -->
-        <div class="lg:col-span-5 space-y-6">
-          
-          <!-- Hyperparameter Sliders Card -->
-          <div class="glass-card rounded-2xl p-6 space-y-5">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 class="font-mono text-sm font-semibold text-white">Hamiltonian & Circuit Controls</h3>
-              <button onclick="randomizeQuantumState()" class="text-xs font-mono text-quantum hover:underline cursor-pointer">
-                ↻ Perturb θ, β
-              </button>
-            </div>
-
-            <!-- Slider 1: Risk Aversion Lambda -->
-            <div>
-              <div class="flex justify-between text-xs font-mono mb-1.5">
-                <span class="text-slate-300">Risk Aversion Penalty (λ)</span>
-                <span id="val-lambda" class="text-quant font-bold">0.55</span>
-              </div>
-              <input id="slider-lambda" type="range" min="0.10" max="1.50" step="0.05" value="0.55" class="w-full amber-slider" oninput="updateQuantumLab()" />
-              <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
-                <span>Aggressive Alpha</span>
-                <span>Balanced</span>
-                <span>Min Variance</span>
-              </div>
-            </div>
-
-            <!-- Slider 2: Quantum Mixer Angle Beta -->
-            <div>
-              <div class="flex justify-between text-xs font-mono mb-1.5">
-                <span class="text-slate-300">QAOA Mixer Angle (β / π)</span>
-                <span id="val-beta" class="text-quantum font-bold">0.35π</span>
-              </div>
-              <input id="slider-beta" type="range" min="0.05" max="0.95" step="0.05" value="0.35" class="w-full" oninput="updateQuantumLab()" />
-              <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
-                <span>0.05π (Low Tunneling)</span>
-                <span>0.50π</span>
-                <span>0.95π (High Mixing)</span>
-              </div>
-            </div>
-
-            <!-- Slider 3: Circuit Depth p -->
-            <div>
-              <div class="flex justify-between text-xs font-mono mb-1.5">
-                <span class="text-slate-300">Ansatz Circuit Depth (p layers)</span>
-                <span id="val-depth" class="text-quantum font-bold">p = 3</span>
-              </div>
-              <input id="slider-depth" type="range" min="1" max="6" step="1" value="3" class="w-full" oninput="updateQuantumLab()" />
-              <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
-                <span>p=1 (Shallow NISQ)</span>
-                <span>p=3</span>
-                <span>p=6 (Adiabatic Limit)</span>
-              </div>
-            </div>
-
-            <!-- Budget Constraint Toggle -->
-            <div class="pt-2 border-t border-white/10 flex items-center justify-between">
-              <span class="text-xs font-mono text-slate-300">Cardinality Constraint (B qubits):</span>
-              <div class="flex gap-1.5 font-mono text-xs">
-                <button onclick="setBudget(2)" id="budget-2" class="budget-btn px-2.5 py-1 rounded bg-surfaceLight text-slate-300 border border-white/10">B=2</button>
-                <button onclick="setBudget(3)" id="budget-3" class="budget-btn px-2.5 py-1 rounded bg-quantum/20 text-quantum border border-quantum/50 font-bold">B=3</button>
-                <button onclick="setBudget(4)" id="budget-4" class="budget-btn px-2.5 py-1 rounded bg-surfaceLight text-slate-300 border border-white/10">B=4</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 5-Qubit Asset Register Table -->
-          <div class="glass-card rounded-2xl p-6">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-mono text-sm font-semibold text-white">5-Qubit Asset Register</h3>
-              <span class="text-[11px] font-mono text-slate-400">Optimal Bitstring: <strong id="optimal-bitstring" class="text-quantum">|10110⟩</strong></span>
-            </div>
-
-            <div class="space-y-2.5" id="asset-list">
-              <!-- Populated dynamically by JS -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Visualizations & Metrics (7 cols) -->
-        <div class="lg:col-span-7 space-y-6">
-          
-          <!-- Live Portfolio KPI Strip -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-4">
-            <div class="glass-card rounded-2xl p-4">
-              <div class="text-[11px] font-mono text-slate-400 uppercase">Expected Return μ</div>
-              <div id="kpi-return" class="text-xl sm:text-2xl font-bold font-mono text-emerald-400 mt-1">15.4%</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Annualized</div>
-            </div>
-            <div class="glass-card rounded-2xl p-4">
-              <div class="text-[11px] font-mono text-slate-400 uppercase">Portfolio Risk σ</div>
-              <div id="kpi-risk" class="text-xl sm:text-2xl font-bold font-mono text-quant mt-1">7.1%</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Volatility</div>
-            </div>
-            <div class="glass-card rounded-2xl p-4 border-quantum/30">
-              <div class="text-[11px] font-mono text-quantum uppercase">Sharpe Ratio</div>
-              <div id="kpi-sharpe" class="text-xl sm:text-2xl font-bold font-mono text-white mt-1">2.17</div>
-              <div id="kpi-ground-prob" class="text-[11px] text-quantum mt-0.5">P(|ψ*⟩): 68.4%</div>
-            </div>
-          </div>
-
-          <!-- Canvas 1: Markowitz Efficient Frontier + Quantum Sampled Portfolios -->
-          <div class="glass-card rounded-2xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div>
-                <h4 class="font-mono text-sm font-semibold text-white">Efficient Frontier & Quantum State Cloud</h4>
-                <p class="text-xs text-slate-400">32 basis states |x₀x₁x₂x₃x₄⟩ plotted in Risk-Return space (size ∝ |⟨x|ψ⟩|²)</p>
-              </div>
-              <div class="flex items-center gap-3 text-[11px] font-mono">
-                <span class="flex items-center gap-1 text-quantum"><span class="w-2.5 h-2.5 rounded-full bg-quantum inline-block"></span> Selected |x*⟩</span>
-                <span class="flex items-center gap-1 text-quant"><span class="w-2.5 h-2.5 rounded-full bg-quant/70 inline-block"></span> Superposition</span>
-              </div>
-            </div>
-            <div class="w-full h-56 sm:h-64 bg-void/80 rounded-xl border border-white/5 p-2 relative">
-              <canvas id="frontier-canvas" class="w-full h-full block"></canvas>
-            </div>
-          </div>
-
-          <!-- Canvas 2: QAOA Measurement Probability Histogram -->
-          <div class="glass-card rounded-2xl p-5">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <h4 class="font-mono text-sm font-semibold text-white">QAOA Measurement Distribution |⟨x|ψ(γ,β)⟩|²</h4>
-                <p class="text-xs text-slate-400">Top candidate portfolio bitstrings after p-layer unitary evolution</p>
-              </div>
-              <button onclick="sampleQuantumShot()" class="px-3 py-1.5 rounded-lg bg-quantum/15 hover:bg-quantum/25 border border-quantum/40 text-quantum font-mono text-xs font-semibold transition-colors cursor-pointer">
-                🎲 Measure Shot
-              </button>
-            </div>
-            <div id="histogram-bars" class="space-y-2.5 pt-1">
-              <!-- Populated dynamically by JS -->
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TERM PAPER ABSTRACT MODAL (Hidden by default) -->
-  <div id="paper-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-void/85 backdrop-blur-md p-4">
-    <div class="glass-card border-quantum/40 rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto shadow-2xl">
-      <button onclick="togglePaperModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white font-mono text-sm px-2.5 py-1 rounded-lg bg-white/5">
-        ✕ ESC
-      </button>
-
-      <div class="font-mono text-xs text-quantum mb-2">QUANTUM COMPUTING TERM PAPER // OVERVIEW</div>
-      <h3 class="text-2xl font-bold text-white mb-4">Combinatorial Portfolio Optimization via QAOA & Ising Hamiltonians</h3>
-
-      <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
-        <p>
-          <strong class="text-white">Abstract:</strong> Classical Markowitz Mean-Variance portfolio optimization becomes NP-hard when discrete asset-selection cardinality constraints and transaction lot sizes are introduced. In this study, we reformulate discrete portfolio selection as a Quadratic Unconstrained Binary Optimization (QUBO) problem and map binary decision variables <span class="font-mono text-quantum">xᵢ ∈ {0,1}</span> to Pauli-Z spin operators <span class="font-mono text-quantum">Zᵢ ∈ {-1,+1}</span>.
+        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Developing systematic alpha strategies with <span class="text-emerald-400 font-mono">Sharpe ratios up to 2.3</span>, fine-tuning domain LLMs to decode legislative monetary policy pressure on the RBI, and benchmarking <span class="text-cyan-400 font-mono">QAOA vs. Classical Methods</span> on discrete NSE portfolios.
         </p>
 
-        <div class="bg-void/90 border border-white/10 rounded-xl p-4 font-mono text-xs text-slate-200 overflow-x-auto">
-          <div class="text-slate-500 mb-1">// Cost Hamiltonian Formulation</div>
-          H_C = λ ∑_{i,j} σ_{ij} x_i x_j - (1 - λ) ∑_i μ_i x_i + P (∑_i x_i - B)²
+        <!-- Key Metrics Strip -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl">
+          <div class="glass-card rounded-xl p-3.5">
+            <div class="font-mono text-xs text-slate-400">Alpha Sharpe</div>
+            <div class="font-mono text-xl sm:text-2xl font-bold text-emerald-400 mt-0.5">2.30</div>
+            <div class="text-[11px] text-slate-500">11%–16% Ann. Ret</div>
+          </div>
+          <div class="glass-card rounded-xl p-3.5">
+            <div class="font-mono text-xs text-slate-400">QAOA Space</div>
+            <div class="font-mono text-xl sm:text-2xl font-bold text-cyan-400 mt-0.5">262,144</div>
+            <div class="text-[11px] text-slate-500">18 Qubits (9 NSE)</div>
+          </div>
+          <div class="glass-card rounded-xl p-3.5">
+            <div class="font-mono text-xs text-slate-400">Hindi GPT</div>
+            <div class="font-mono text-xl sm:text-2xl font-bold text-violet-400 mt-0.5">1.74 BPC</div>
+            <div class="text-[11px] text-slate-500">From-scratch BPE</div>
+          </div>
         </div>
 
-        <p>
-          <strong class="text-white">Methodology & Findings:</strong> Using variational quantum circuits—specifically the Quantum Approximate Optimization Algorithm (QAOA) and Variational Quantum Eigensolver (VQE)—we benchmark ground-state convergence across circuit depths <span class="font-mono text-quant">p ∈ {1..6}</span>, analyzing approximation ratios, barren plateau mitigation, and covariance matrix conditioning against classical simulated annealing and exact branch-and-bound solvers.
-        </p>
-
-        <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs font-mono text-slate-400">Author: Souvik Ganguly (IIT Delhi)</span>
-          <a href="https://github.com/Wrick2034" target="_blank" rel="noopener noreferrer"
-            class="px-4 py-2 rounded-xl bg-quantum text-void font-mono text-xs font-bold hover:opacity-90 transition-opacity">
-            View Code & Paper Repo on GitHub →
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#quantum-lab" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-semibold text-sm hover:opacity-95 transition shadow-lg shadow-cyan-500/20">
+            Launch QAOA Benchmark Lab ↓
+          </a>
+          <a href="mailto:souvikganguly2034@gmail.com" class="px-4 py-2.5 rounded-lg border border-slate-700 hover:border-slate-500 bg-slate-900/70 text-slate-200 font-mono text-xs transition">
+            souvikganguly2034@gmail.com
           </a>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- EXPERIENCE & ACADEMIC TIMELINE -->
-  <section id="experience" class="py-20 border-t border-white/5 bg-surface/30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="mb-12">
-        <div class="font-mono text-xs text-quant mb-2">02 // CAREER & ACADEMIC PEDIGREE</div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Experience & Education</h2>
+      <!-- Interactive Quant Terminal -->
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 shadow-2xl">
+          <div class="bg-slate-900/90 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="font-mono text-xs text-slate-400">souvik@iitd-quant:~</span>
+            <span class="font-mono text-[10px] text-emerald-400">ONLINE</span>
+          </div>
+
+          <div id="terminal-output" class="p-4 font-mono text-xs space-y-2.5 h-64 overflow-y-auto text-slate-300">
+            <div class="text-cyan-400">Welcome to Souvik Ganguly's interactive research terminal.</div>
+            <div class="text-slate-400">Click a command pill below or type <span class="text-emerald-400">help</span>:</div>
+            <div class="border-l-2 border-emerald-500/50 pl-3 py-0.5 text-slate-300">
+              <span class="text-emerald-400">$ whoami</span><br/>
+              M.Sc. Economics @ IIT Delhi (8.58) | BS Data Science @ IIT Madras (8.34) | Quantitative Research Consultant @ WorldQuant
+            </div>
+          </div>
+
+          <!-- Quick Command Pills -->
+          <div class="px-3 py-2 bg-slate-900/60 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+            <button onclick="runCommand('quantum')" class="px-2 py-1 rounded bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 font-mono text-[11px] transition">quantum</button>
+            <button onclick="runCommand('alpha')" class="px-2 py-1 rounded bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-mono text-[11px] transition">alpha</button>
+            <button onclick="runCommand('thesis')" class="px-2 py-1 rounded bg-violet-500/10 hover:bg-violet-500/20 border border-violet-500/30 text-violet-300 font-mono text-[11px] transition">thesis</button>
+            <button onclick="runCommand('hindi_gpt')" class="px-2 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 font-mono text-[11px] transition">hindi_gpt</button>
+            <button onclick="runCommand('contact')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono text-[11px] transition">contact</button>
+          </div>
+
+          <form id="terminal-form" class="px-3 py-2.5 bg-[#080c16] border-t border-slate-800 flex items-center gap-2">
+            <span class="font-mono text-xs text-emerald-400">$</span>
+            <input id="terminal-input" type="text" placeholder="Type command (e.g., quantum, alpha, skills)..." autocomplete="off" class="w-full bg-transparent font-mono text-xs text-slate-200 focus:outline-none placeholder:text-slate-600" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE QUANTUM PORTFOLIO OPTIMIZER SECTION (BASED ON TERM PAPER PPT) -->
+    <section id="quantum-lab" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <div class="font-mono text-xs text-cyan-400 uppercase tracking-wider mb-1">Interactive Term Paper Companion • IIT Delhi (Nov 2026)</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Discrete Portfolio Optimization: QAOA vs. Classical Benchmarks</h2>
+          <p class="text-slate-400 text-sm mt-1 max-w-3xl">
+            Computational study using <span class="text-slate-200">9 Indian NSE financial assets</span> ($247$ daily return observations). Each asset weight $w_i \in \{0, 0.25, 0.50, 0.75\}$ is encoded using <span class="text-cyan-300 font-mono">2 qubits</span> ($w_i = 0.50x_{i,1} + 0.25x_{i,2}$), scaling up to $18$ qubits ($4^9 = 262,144$ states).
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="toggle-paper-modal" class="px-3.5 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 font-mono text-xs transition">
+            📄 Full Paper & Slide Tables
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        <!-- Work Experience & Leadership (6 cols) -->
-        <div class="lg:col-span-6 space-y-6">
-          <h3 class="font-mono text-sm uppercase tracking-wider text-quant flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-quant"></span> Quantitative Research Experience
-          </h3>
+      <!-- Experiment Universe Selector (E1 - E4) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="selectUniverse(4)" id="univ-btn-4" class="univ-tab text-left p-3.5 rounded-xl border border-cyan-500 bg-cyan-500/10 transition">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-cyan-400 font-bold">E1 • 4 Assets</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-300">8 Qubits</span>
+          </div>
+          <div class="font-mono text-lg font-bold text-white mt-1">256 States</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">11 feasible (4.30%) • Floor -9.38%</div>
+        </button>
 
-          <!-- WorldQuant Card -->
-          <div class="glass-card rounded-2xl p-6 border-l-4 border-l-quant">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
-              <div>
-                <h4 class="text-lg font-bold text-white">Quantitative Research Consultant</h4>
-                <p class="text-quant font-medium text-sm">WorldQuant — Alpha Generation & Strategy Research</p>
+        <button onclick="selectUniverse(6)" id="univ-btn-6" class="univ-tab text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-slate-300 font-bold">E2 • 6 Assets</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-400">12 Qubits</span>
+          </div>
+          <div class="font-mono text-lg font-bold text-white mt-1">4,096 States</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">22 feasible (0.54%) • Floor -4.57%</div>
+        </button>
+
+        <button onclick="selectUniverse(8)" id="univ-btn-8" class="univ-tab text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-slate-300 font-bold">E3 • 8 Assets</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-400">16 Qubits</span>
+          </div>
+          <div class="font-mono text-lg font-bold text-white mt-1">65,536 States</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">24 feasible (0.0366%) • Floor 4.37%</div>
+        </button>
+
+        <button onclick="selectUniverse(9)" id="univ-btn-9" class="univ-tab text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="text-slate-300 font-bold">E4 • 9 Assets</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-900 text-slate-400">18 Qubits</span>
+          </div>
+          <div class="font-mono text-lg font-bold text-white mt-1">262,144 States</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">31 feasible (0.0118%) • Floor 3.58%</div>
+        </button>
+      </div>
+
+      <!-- Main Simulator Grid -->
+      <div class="grid lg:grid-cols-12 gap-6">
+
+        <!-- Left Controls & Calibrated Hamiltonian Parameters -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-mono text-sm font-semibold text-white">Hamiltonian & QAOA Circuit</h3>
+            <span id="sim-qubit-badge" class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">2n = 8 Qubits</span>
+          </div>
+
+          <!-- Penalty-Based Cost Hamiltonian Formula Box -->
+          <div class="p-3 rounded-xl bg-[#070b14] border border-slate-800 font-mono text-xs space-y-1.5">
+            <div class="text-cyan-400">H(w) = wᵀΣw + λ_B(∑wᵢ − 1)² + λ_R[max(0, R_target − μᵀw)]²</div>
+            <div class="grid grid-cols-3 gap-2 pt-1 text-[11px]">
+              <div class="bg-slate-900/80 p-1.5 rounded border border-slate-800/80">
+                <span class="text-slate-500 block">Calibrated λ_R</span>
+                <span id="disp-lambda-r" class="text-amber-300 font-semibold">152.3555</span>
               </div>
-              <span class="px-2.5 py-1 rounded-md bg-quant/10 text-quant font-mono text-xs">
-                Oct 2023 – Present
-              </span>
+              <div class="bg-slate-900/80 p-1.5 rounded border border-slate-800/80">
+                <span class="text-slate-500 block">Calibrated λ_B</span>
+                <span id="disp-lambda-b" class="text-cyan-300 font-semibold">0.2418</span>
+              </div>
+              <div class="bg-slate-900/80 p-1.5 rounded border border-slate-800/80">
+                <span class="text-slate-500 block">Return Floor</span>
+                <span id="disp-r-target" class="text-emerald-300 font-semibold">-9.3828%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- QAOA Circuit Depth Toggle (p=1 vs p=2) -->
+          <div class="space-y-2">
+            <div class="flex justify-between font-mono text-xs">
+              <span class="text-slate-300">QAOA Circuit Depth (p)</span>
+              <span id="depth-status-tag" class="text-emerald-400">COBYLA Converged</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setDepth(1)" id="depth-btn-1" class="py-2 px-3 rounded-lg border border-cyan-500 bg-cyan-500/15 font-mono text-xs text-white font-semibold transition">
+                p = 1 Layer
+              </button>
+              <button onclick="setDepth(2)" id="depth-btn-2" class="py-2 px-3 rounded-lg border border-slate-800 bg-slate-900/60 font-mono text-xs text-slate-400 hover:text-white transition">
+                p = 2 Layers
+              </button>
+            </div>
+          </div>
+
+          <!-- Sliders for Variational Angles -->
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-slate-300">Cost Phase Angle (γ)</span>
+                <span id="gamma-val" class="text-cyan-400">0.78 rad</span>
+              </div>
+              <input id="gamma-slider" type="range" min="0.10" max="3.14" step="0.02" value="0.78" class="w-full" />
             </div>
 
-            <ul class="space-y-2.5 text-sm text-slate-300 mt-4 leading-relaxed">
-              <li class="flex items-start gap-2">
-                <span class="text-quant mt-1">▹</span>
-                <span>Translated academic papers and market microstructure hypotheses into statistical alpha signals on the <strong class="text-white">WorldQuant BRAIN</strong> platform.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-quant mt-1">▹</span>
-                <span>Developed and backtested alphas across <strong class="text-white">US, China, Japan, Asia, India, Europe, and Britain</strong> using price/volume, fundamental, analyst-estimate, sentiment, and macro datasets.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-quant mt-1">▹</span>
-                <span>Evaluated Delay-1 Sharpe, turnover, drawdown, and sub-universe robustness—achieving <strong class="text-emerald-400">16% and 11% annualized returns</strong> with <strong class="text-quantum">Sharpe Ratios up to 2.3</strong> from minimal orthogonal datasets.</span>
-              </li>
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-slate-300">Mixer Angle (β)</span>
+                <span id="beta-val" class="text-violet-400">0.42 rad</span>
+              </div>
+              <input id="beta-slider" type="range" min="0.05" max="1.57" step="0.01" value="0.42" class="w-full" />
+            </div>
+          </div>
+
+          <!-- 2-Qubit Encoding Register Table -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-slate-300">2-Qubit Binary Encoding Register</span>
+              <span class="text-[11px] text-slate-500">wᵢ = 0.50xᵢ,₁ + 0.25xᵢ,₂</span>
+            </div>
+            <div id="asset-register-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button id="measure-btn" class="py-2.5 px-3 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-mono text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-lg shadow-violet-600/20">
+              <span>⚡ Measure Shot |ψ⟩</span>
+            </button>
+            <button id="snap-optimal-btn" class="py-2.5 px-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-mono text-xs font-semibold transition">
+              🎯 Exact Ground State
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visualization: Benchmark Charts + Measurement Output -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-mono text-sm font-semibold text-white">Benchmark Comparison Across Asset Universes</h3>
+                <p class="text-xs text-slate-400">Reported COBYLA + NumPy statevector simulation results vs. exact enumeration</p>
+              </div>
+              <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800 font-mono text-[11px]">
+                <button onclick="setChartMetric('feasible')" id="metric-btn-feasible" class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 transition">Feasible Prob (%)</button>
+                <button onclick="setChartMetric('runtime')" id="metric-btn-runtime" class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition">Runtime (s, log)</button>
+                <button onclick="setChartMetric('sparsity')" id="metric-btn-sparsity" class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition">Feasible Share (%)</button>
+              </div>
+            </div>
+
+            <div class="relative bg-[#070b14] border border-slate-800/90 rounded-xl p-3">
+              <canvas id="benchmark-canvas" width="640" height="260" class="w-full h-60 block"></canvas>
+            </div>
+          </div>
+
+          <!-- Reported Paper Metrics Comparison Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono">
+            <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800">
+              <div class="text-[11px] text-slate-400">Exact Opt. Volatility</div>
+              <div id="stat-opt-vol" class="text-base font-bold text-emerald-400 mt-0.5">18.10%</div>
+              <div class="text-[10px] text-slate-500">Ground truth min risk</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800">
+              <div class="text-[11px] text-slate-400">QAOA Feasible Prob</div>
+              <div id="stat-qaoa-feas" class="text-base font-bold text-cyan-400 mt-0.5">12.29%</div>
+              <div id="stat-uniform-base" class="text-[10px] text-slate-500">vs 4.30% uniform</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800">
+              <div class="text-[11px] text-slate-400">Sim. Runtime (CPU)</div>
+              <div id="stat-runtime" class="text-base font-bold text-amber-400 mt-0.5">0.1643s</div>
+              <div id="stat-evals" class="text-[10px] text-slate-500">43 COBYLA evals</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800">
+              <div class="text-[11px] text-slate-400">Conditional Variance</div>
+              <div id="stat-cond-var" class="text-base font-bold text-violet-400 mt-0.5">0.0496</div>
+              <div class="text-[10px] text-slate-500">Over feasible states</div>
+            </div>
+          </div>
+
+          <!-- Quantum Circuit Shot Result Banner -->
+          <div id="shot-result-banner" class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 font-mono text-xs space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-cyan-400 font-semibold">Exact Classical Optimum Allocation:</span>
+              <span id="exact-opt-allocation" class="text-emerald-300">HDFCBANK 25% • RELIANCE 50% • GOLDBEES 25%</span>
+            </div>
+            <div id="shot-telemetry" class="text-slate-400 text-[11px]">
+              Click <span class="text-violet-300">"Measure Shot |ψ⟩"</span> to sample a 2n-qubit bitstring from the simulated QAOA distribution and check budget &amp; return constraints.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE SECTION -->
+    <section id="experience" class="space-y-6 scroll-mt-20">
+      <div class="border-b border-slate-800 pb-4">
+        <div class="font-mono text-xs text-emerald-400 uppercase tracking-wider mb-1">Quantitative Finance & Alpha Research</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Experience</h2>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-bold text-white">Quantitative Research Consultant — Alpha Generation & Strategy Research</h3>
+            <div class="text-emerald-400 font-mono text-sm">WorldQuant (BRAIN Platform)</div>
+          </div>
+          <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 self-start">
+            Oct 2023 – Present
+          </span>
+        </div>
+
+        <ul class="space-y-2.5 text-sm text-slate-300 list-disc pl-5">
+          <li>Researched academic papers, financial literature, and market microstructures to formulate investment hypotheses and translate them into mathematical alpha expressions.</li>
+          <li>Developed and backtested systematic signals across <span class="text-white font-medium">US, China, Japan, Asia, India, Europe, and Britain</span> equities using price/volume, fundamental, analyst-estimate, sentiment, alternative, and macroeconomic datasets.</li>
+          <li>Iteratively optimized signals against institutional robustness criteria including <span class="font-mono text-cyan-300">Delay-1 Sharpe, turnover, max drawdown, and sub-universe Sharpe</span>.</li>
+          <li>Engineered parsimonious multi-dataset strategies achieving <span class="font-mono text-emerald-400 font-semibold">annualized returns of 11% to 16% with Sharpe Ratios up to 2.3</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RESEARCH PROJECTS SECTION -->
+    <section id="projects" class="space-y-6 scroll-mt-20">
+      <div class="border-b border-slate-800 pb-4">
+        <div class="font-mono text-xs text-violet-400 uppercase tracking-wider mb-1">Econometrics, NLP & Deep Learning</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Featured Research & Engineering</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Project 1: Master's Thesis -->
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-violet-400">M.Sc. Thesis • IIT Delhi</span>
+              <span class="text-slate-500">Mar 2026 – Present</span>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-snug">
+              LLM-Based Legislative Monetary Pressure Index (LMPI) for RBI Policy Analysis
+            </h3>
+            <p class="text-xs font-mono text-slate-400">Advisor: Dr. Saurabh B. Paul</p>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc pl-4">
+              <li>Constructed a monetary-policy corpus from <span class="text-white">Lok Sabha parliamentary debate transcripts (June 2019 – January 2026)</span> using custom OCR and contextual window extraction.</li>
+              <li>Fine-tuned <span class="font-mono text-violet-300">Qwen-2.5-7B using LoRA</span> to classify legislative statements by hawkish, dovish, or neutral monetary stance.</li>
+              <li>Aggregated inferred stances into a continuous <span class="text-cyan-300">Legislative Monetary Pressure Index (LMPI)</span> to test whether political pressure affects RBI policy actions and Indian government bond yields.</li>
             </ul>
           </div>
-
-          <!-- Position of Responsibility & Scholastic Achievement -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="glass-card rounded-2xl p-5">
-              <div class="text-xs font-mono text-quantum mb-1">Leadership // IIT Madras</div>
-              <h4 class="font-bold text-white text-base">Academic Mentor</h4>
-              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                Mentored undergraduate cohorts in <strong class="text-white">Mathematics for Data Science II</strong> (2 terms) and <strong class="text-white">Programming in Python</strong> (1 term).
-              </p>
-            </div>
-
-            <div class="glass-card rounded-2xl p-5">
-              <div class="text-xs font-mono text-quant mb-1">Honors // National Finalist</div>
-              <h4 class="font-bold text-white text-base">FinTech Olympiad 2023</h4>
-              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                <strong class="text-white">Top 50 Undergraduate Finalist</strong> in the inaugural FinTech Olympiad by India FinTech Forum across <strong class="text-quant">2,200+ colleges</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Education Timeline (6 cols) -->
-        <div class="lg:col-span-6 space-y-6">
-          <h3 class="font-mono text-sm uppercase tracking-wider text-econ flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-econ"></span> Academic Degrees
-          </h3>
-
-          <div class="relative pl-6 border-l border-white/15 space-y-6">
-            
-            <!-- IIT Delhi -->
-            <div class="relative glass-card rounded-2xl p-5">
-              <span class="absolute -left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-quantum ring-4 ring-void"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-base sm:text-lg font-bold text-white">M.Sc. in Economics</h4>
-                <span class="px-2.5 py-0.5 rounded bg-quantum/15 text-quantum font-mono text-xs font-bold">GPA: 8.58</span>
-              </div>
-              <p class="text-sm text-slate-300 mt-1">Indian Institute of Technology Delhi (IIT Delhi)</p>
-              <p class="text-xs font-mono text-slate-400 mt-2">Focus: Econometrics, Monetary Policy, Time-Series Analysis, Financial Economics</p>
-            </div>
-
-            <!-- IIT Madras -->
-            <div class="relative glass-card rounded-2xl p-5">
-              <span class="absolute -left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-econ ring-4 ring-void"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-base sm:text-lg font-bold text-white">BS in Data Science & Applications</h4>
-                <span class="px-2.5 py-0.5 rounded bg-econ/15 text-econ font-mono text-xs font-bold">GPA: 8.34</span>
-              </div>
-              <p class="text-sm text-slate-300 mt-1">Indian Institute of Technology Madras (IIT Madras)</p>
-              <p class="text-xs font-mono text-slate-400 mt-2">Focus: Statistical Learning, Deep Learning, Optimization, Applied Data Science</p>
-            </div>
-
-            <!-- KIIT -->
-            <div class="relative glass-card rounded-2xl p-5">
-              <span class="absolute -left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-quant ring-4 ring-void"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-base sm:text-lg font-bold text-white">B.Tech in Computer Science & Engineering</h4>
-                <span class="px-2.5 py-0.5 rounded bg-quant/15 text-quant font-mono text-xs font-bold">GPA: 8.75</span>
-              </div>
-              <p class="text-sm text-slate-300 mt-1">Kalinga Institute of Industrial Technology (KIIT)</p>
-              <p class="text-xs font-mono text-slate-400 mt-2">Focus: Algorithms, Data Structures, Systems Programming, Software Engineering</p>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH & ENGINEERING PROJECTS (Filterable) -->
-  <section id="projects" class="py-20 border-t border-white/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <div class="font-mono text-xs text-quantum mb-2">03 // RESEARCH & SYSTEMS ENGINEERING</div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Selected Projects & Thesis</h2>
-        </div>
-
-        <!-- Category Filter Buttons -->
-        <div class="flex flex-wrap gap-2 font-mono text-xs">
-          <button onclick="filterProjects('all')" class="proj-filter active px-3 py-1.5 rounded-lg bg-quantum text-void font-bold cursor-pointer">All (3)</button>
-          <button onclick="filterProjects('quantum')" class="proj-filter px-3 py-1.5 rounded-lg glass-card text-slate-300 hover:text-quantum cursor-pointer">Quantum & Quant</button>
-          <button onclick="filterProjects('nlp')" class="proj-filter px-3 py-1.5 rounded-lg glass-card text-slate-300 hover:text-quantum cursor-pointer">LLMs & NLP</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="projects-grid">
-        
-        <!-- Project 1: Quantum Portfolio Optimization -->
-        <article data-category="quantum" class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-md bg-quantum/10 border border-quantum/30 text-quantum font-mono text-xs">Quantum Computing</span>
-              <span class="text-xs font-mono text-slate-400">Term Paper</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Quantum Portfolio Optimization via QAOA & VQE</h3>
-            <p class="text-sm text-slate-300 leading-relaxed mb-4">
-              Mapped discrete Markowitz Mean-Variance portfolio optimization into a QUBO formulation and Ising spin Hamiltonian. Benchmarked QAOA and VQE ansätze against classical solvers under cardinality constraints.
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">Qiskit / Python</span>
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">Ising Model</span>
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">QAOA</span>
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">Markowitz</span>
-            </div>
-            <a href="#quantum-lab" class="text-xs font-mono text-quantum hover:underline flex items-center gap-1">
-              <span>Test Interactive Model Above</span>
-              <span>↑</span>
-            </a>
+          <div class="flex flex-wrap gap-1.5 pt-2 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">PyTorch</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Qwen-2.5-7B</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">LoRA</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Econometrics</span>
           </div>
         </article>
 
-        <!-- Project 2: Master's Thesis LMPI -->
-        <article data-category="nlp quantum" class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-econ">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-md bg-econ/15 border border-econ/30 text-econ font-mono text-xs">Master's Thesis</span>
-              <span class="text-xs font-mono text-slate-400">Mar 2026 – Present</span>
+        <!-- Project 2: Hindi GPT -->
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-amber-400">Deep Learning Architecture</span>
+              <span class="text-slate-500">From Scratch</span>
             </div>
-            <h3 class="text-xl font-bold text-white mb-1">LLM-Based Legislative Monetary Pressure Index (LMPI)</h3>
-            <p class="text-xs font-mono text-slate-400 mb-3">Advisor: Dr. Saurabh B. Paul (IIT Delhi)</p>
-            <p class="text-sm text-slate-300 leading-relaxed mb-4">
-              Constructed an OCR-processed corpus of Lok Sabha debates (June 2019–Jan 2026). Fine-tuning <strong class="text-white">Qwen-2.5-7B with LoRA</strong> to classify hawkish vs. dovish monetary stances and evaluate political pressure on RBI policy & Indian G-Sec yields.
-            </p>
+            <h3 class="text-lg font-bold text-white leading-snug">
+              Hindi GPT-Style Decoder Transformer & Devanagari BPE Tokenizer
+            </h3>
+            <p class="text-xs font-mono text-slate-400">1.74 Bits-Per-Character (BPC) Validation Score</p>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc pl-4">
+              <li>Built a decoder-only GPT Transformer language model from scratch in PyTorch without high-level model wrappers.</li>
+              <li>Engineered a custom <span class="font-mono text-amber-300">Byte Pair Encoding (BPE) tokenizer</span> tailored for Devanagari Unicode normalization, reducing out-of-vocabulary fragmentation.</li>
+              <li>Implemented Multi-Head Causal Self-Attention, positional embeddings, LayerNorm, and AdamW cosine scheduling.</li>
+            </ul>
           </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">Qwen-2.5-7B</span>
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">LoRA</span>
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">PyTorch</span>
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">Econometrics</span>
-            </div>
-            <span class="text-xs font-mono text-econ">RBI Policy & Yield Curve Econometrics</span>
+          <div class="flex flex-wrap gap-1.5 pt-2 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Python</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">PyTorch</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Custom BPE</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Unicode Regex</span>
           </div>
         </article>
+      </div>
+    </section>
 
-        <!-- Project 3: Hindi GPT & BPE Tokenizer -->
-        <article data-category="nlp" class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between border-t-2 border-t-quant">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-md bg-quant/15 border border-quant/30 text-quant font-mono text-xs">LLM From Scratch</span>
-              <span class="text-xs font-mono text-emerald-400 font-bold">1.74 BPC</span>
+    <!-- EDUCATION, SKILLS & ACHIEVEMENTS -->
+    <section id="education" class="grid lg:grid-cols-12 gap-6 scroll-mt-20">
+      <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-5">
+        <h2 class="text-xl font-bold text-white border-b border-slate-800 pb-3">Academic Background</h2>
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="font-semibold text-white">Indian Institute of Technology Delhi (IIT Delhi)</div>
+              <div class="text-sm text-cyan-400">M.Sc. in Economics</div>
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Hindi GPT-Style Transformer & BPE Tokenizer</h3>
-            <p class="text-sm text-slate-300 leading-relaxed mb-4">
-              Built a decoder-only GPT architecture and a custom <strong class="text-white">Byte Pair Encoding (BPE) tokenizer</strong> from scratch for Devanagari text using Unicode normalization. Implemented Multi-Head Self-Attention, LayerNorm, and AdamW scheduling.
-            </p>
+            <span class="font-mono text-sm font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded">CGPA 8.58</span>
+          </div>
+
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="font-semibold text-white">Indian Institute of Technology Madras (IIT Madras)</div>
+              <div class="text-sm text-cyan-400">BS in Data Science & Applications</div>
+              <div class="text-xs text-slate-400 mt-0.5">Academic Mentor: Math for Data Science II (2 terms) & Python (1 term)</div>
+            </div>
+            <span class="font-mono text-sm font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded">CGPA 8.34</span>
+          </div>
+
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="font-semibold text-white">Kalinga Institute of Industrial Technology (KIIT)</div>
+              <div class="text-sm text-cyan-400">B.Tech in Computer Science and Engineering</div>
+            </div>
+            <span class="font-mono text-sm font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded">CGPA 8.75</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
+        <h2 class="text-xl font-bold text-white border-b border-slate-800 pb-3">Technical Stack & Honors</h2>
+        <div class="space-y-3 text-xs font-mono">
+          <div>
+            <span class="text-slate-400 block mb-1">Languages</span>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-200">Python</span>
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-200">C++</span>
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-200">C</span>
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-200">SQL</span>
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-200">Java</span>
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-200">Bash</span>
+            </div>
           </div>
           <div>
-            <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">PyTorch</span>
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">Devanagari BPE</span>
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">NumPy</span>
-              <span class="px-2 py-0.5 rounded bg-white/5 text-slate-300">Regex</span>
+            <span class="text-slate-400 block mb-1">Quant, ML & Quantum</span>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-cyan-300">PyTorch</span>
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-cyan-300">Transformers / QLoRA</span>
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-emerald-300">Statsmodels</span>
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-emerald-300">SciPy / HiGHS</span>
+              <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-violet-300">QAOA Statevector</span>
             </div>
-            <a href="https://github.com/Wrick2034" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-quant hover:underline flex items-center gap-1">
-              <span>Inspect Architecture on GitHub</span>
-              <span>↗</span>
-            </a>
           </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- TECH STACK & SKILLS MATRIX -->
-  <section id="skills" class="py-20 border-t border-white/5 bg-surface/30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="mb-10">
-        <div class="font-mono text-xs text-econ mb-2">04 // TECHNICAL ARSENAL</div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Languages, Quant & AI Stack</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        
-        <!-- Category 1: Languages -->
-        <div class="glass-card rounded-2xl p-5">
-          <div class="flex items-center gap-2 font-mono text-xs text-quantum mb-3">
-            <span>{ }</span>
-            <span class="uppercase font-semibold">Languages</span>
-          </div>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-white border border-white/10">Python</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-white border border-white/10">C++</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">C</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">SQL</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">Java</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">Shell Scripting</span>
+          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 font-sans text-xs">
+            <strong class="font-mono text-amber-400 block mb-0.5">🏆 FinTech Olympiad 2023 Finalist</strong>
+            Top 50 Undergraduate Finalist selected across 2,200+ colleges nationwide by India FinTech Forum.
           </div>
         </div>
-
-        <!-- Category 2: ML & NLP -->
-        <div class="glass-card rounded-2xl p-5">
-          <div class="flex items-center gap-2 font-mono text-xs text-econ mb-3">
-            <span>◈</span>
-            <span class="uppercase font-semibold">ML, LLMs & Quantum</span>
-          </div>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-white border border-white/10">PyTorch</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-white border border-white/10">HF Transformers</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">LoRA / QLoRA</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">Scikit-learn</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-quantum border border-quantum/20">QAOA / QNLP</span>
-          </div>
-        </div>
-
-        <!-- Category 3: Quant & Econometrics -->
-        <div class="glass-card rounded-2xl p-5">
-          <div class="flex items-center gap-2 font-mono text-xs text-quant mb-3">
-            <span>∑</span>
-            <span class="uppercase font-semibold">Quant & Econometrics</span>
-          </div>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-white border border-white/10">NumPy</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-white border border-white/10">Pandas</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">Statsmodels</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">Time-Series</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-quant border border-quant/20">Alpha Backtesting</span>
-          </div>
-        </div>
-
-        <!-- Category 4: Cloud & Visualization -->
-        <div class="glass-card rounded-2xl p-5">
-          <div class="flex items-center gap-2 font-mono text-xs text-emerald-400 mb-3">
-            <span>☁</span>
-            <span class="uppercase font-semibold">Cloud & Deployment</span>
-          </div>
-          <div class="flex flex-wrap gap-2 font-mono text-xs">
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-white border border-white/10">AWS</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-white border border-white/10">Microsoft Azure</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">Git / GitHub</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">Streamlit</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">Flask</span>
-            <span class="px-3 py-1.5 rounded-lg bg-surfaceLight text-slate-200 border border-white/10">Matplotlib / Seaborn</span>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 py-12 bg-void">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div>
-        <div class="font-mono text-sm font-bold text-white">Souvik Ganguly</div>
-        <p class="text-xs text-slate-400 mt-1">
-          Quantitative Research · Economics · Quantum Computing & NLP
-        </p>
-      </div>
+  </main>
 
-      <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
-        <a href="https://github.com/Wrick2034" target="_blank" rel="noopener noreferrer" class="hover:text-quantum transition-colors">GitHub</a>
-        <span>·</span>
-        <button onclick="copyContact('souvikganguly2034@gmail.com', 'Email')" class="hover:text-quant transition-colors cursor-pointer">souvikganguly2034@gmail.com</button>
-        <span>·</span>
-        <button onclick="copyContact('+91-9987886396', 'Phone')" class="hover:text-quantum transition-colors cursor-pointer">+91-9987886396</button>
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#05080f] py-8 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+      <div>© 2026 Souvik Ganguly • Built for GitHub Pages</div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:souvikganguly2034@gmail.com" class="hover:text-cyan-400 transition">Email</a>
+        <a href="https://github.com/Wrick2034" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">GitHub (Wrick2034)</a>
+        <span>+91-9987886396</span>
       </div>
     </div>
   </footer>
 
-  <!-- JAVASCRIPT: Interactive Quantum Engine, Canvas Particles, Terminal & UI Logic -->
+  <!-- Paper & Slide Summary Modal -->
+  <div id="paper-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card max-w-3xl w-full rounded-2xl border border-slate-700 p-6 max-h-[88vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-3">
+        <div>
+          <span class="font-mono text-xs text-cyan-400">IIT Delhi Term Paper • November 2026</span>
+          <h3 class="text-xl font-bold text-white mt-0.5">Discrete Portfolio Optimization: QAOA vs Classical Benchmarks</h3>
+        </div>
+        <button id="close-paper-modal" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono text-xs">✕ ESC</button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+        <p>
+          <strong class="text-white">Research Question:</strong> To what extent can the Quantum Approximate Optimization Algorithm (QAOA) compete with classical methods for discrete portfolio optimization, considering solution quality, constraint satisfaction, and computational cost?
+        </p>
+
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 font-mono text-xs space-y-1">
+          <div class="text-slate-400">Discrete Encoding &amp; Objective:</div>
+          <div class="text-cyan-300">min_w wᵀΣw   s.t. ∑ wᵢ = 1,  μᵀw ≥ R_target,  wᵢ ∈ {0, 0.25, 0.50, 0.75}</div>
+          <div class="text-slate-400 pt-1">Binary mapping: wᵢ = 0.50xᵢ,₁ + 0.25xᵢ,₂ (excludes 100% single-asset concentration)</div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-cyan-400 mb-2">Table 1 &amp; 2: Experimental Universes &amp; Calibrated Penalties</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left font-mono text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-slate-700 text-slate-400">
+                  <th class="py-2 pr-3">Exp</th>
+                  <th class="py-2 pr-3">Assets (Qubits)</th>
+                  <th class="py-2 pr-3">States</th>
+                  <th class="py-2 pr-3">Feasible</th>
+                  <th class="py-2 pr-3">R_target</th>
+                  <th class="py-2 pr-3">λ_R</th>
+                  <th class="py-2">λ_B</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 text-slate-200">
+                <tr><td class="py-1.5">E1</td><td>4 (8q)</td><td>256</td><td>11 (4.30%)</td><td>-9.3828%</td><td>152.3555</td><td>0.2418</td></tr>
+                <tr><td class="py-1.5">E2</td><td>6 (12q)</td><td>4,096</td><td>22 (0.54%)</td><td>-4.5718%</td><td>42.2510</td><td>0.1850</td></tr>
+                <tr><td class="py-1.5">E3</td><td>8 (16q)</td><td>65,536</td><td>24 (0.0366%)</td><td>4.3706%</td><td>1.8868</td><td>0.1354</td></tr>
+                <tr><td class="py-1.5">E4</td><td>9 (18q)</td><td>262,144</td><td>31 (0.0118%)</td><td>3.5756%</td><td>3.7616</td><td>0.1356</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-emerald-400 mb-1.5">Key Experimental Conclusions</h4>
+          <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
+            <li><strong>Penalty Verification:</strong> Adding a 5% safety margin to calibrated $\lambda_R$ and $\lambda_B$ guaranteed that the Hamiltonian ground state matched the exact feasible optimum across all four asset universes.</li>
+            <li><strong>Feasibility-Guided Sampling:</strong> QAOA consistently boosted feasible-state measurement probability above the uniform random baseline (e.g., 20.61% vs 4.30% for 4 assets at $p=2$; 3.71% vs 0.0118% for 9 assets).</li>
+            <li><strong>Risk &amp; Scaling Caveats:</strong> Conditional variance among QAOA feasible samples remained higher than the exact classical optimum, while classical statevector simulation runtime grew sharply up to 448.34s at $p=2$ (9 assets, hitting COBYLA MAXFUN).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // =========================================================================
-    // 1. TOAST NOTIFICATION & CLIPBOARD HELPER (No alert() used)
-    // =========================================================================
-    let toastTimeout;
-    function showToast(message, icon = '⚡') {
-      const box = document.getElementById('toast-box');
-      document.getElementById('toast-message').textContent = message;
-      document.getElementById('toast-icon').textContent = icon;
-      box.classList.remove('translate-y-24', 'opacity-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        box.classList.add('translate-y-24', 'opacity-0');
-      }, 3000);
-    }
+    // =========================================================
+    // 1. EXACT DATA FROM SOUVIK'S IIT DELHI QAOA PRESENTATION
+    // =========================================================
+    const ALL_ASSETS = [
+      { ticker: 'HDFCBANK.NS', sector: 'Banking & Fin.', annRet: 0.082, vol: 0.195 },
+      { ticker: 'RELIANCE.NS', sector: 'Energy & Conglom.', annRet: 0.065, vol: 0.210 },
+      { ticker: 'INFY.NS', sector: 'IT Services', annRet: -0.094, vol: 0.235 },
+      { ticker: 'GOLDBEES.NS', sector: 'Gold ETF', annRet: 0.148, vol: 0.142 },
+      { ticker: 'ITC.NS', sector: 'FMCG', annRet: 0.041, vol: 0.178 },
+      { ticker: 'BHARTIARTL.NS', sector: 'Telecom', annRet: 0.162, vol: 0.189 },
+      { ticker: 'SUNPHARMA.NS', sector: 'Pharmaceuticals', annRet: 0.135, vol: 0.172 },
+      { ticker: 'LT.NS', sector: 'Infrastructure', annRet: 0.074, vol: 0.215 },
+      { ticker: 'M&M.NS', sector: 'Automobiles', annRet: 0.118, vol: 0.228 }
+    ];
 
-    function copyContact(text, label) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(`${label} copied to clipboard: ${text}`, '✓');
-      } catch (err) {
-        showToast(`${label}: ${text}`, 'ℹ');
+    const EXPERIMENTS = {
+      4: {
+        id: 'E1', n: 4, qubits: 8, totalStates: 256, feasibleCount: 11,
+        feasibleSharePct: 4.30, rTargetPct: -9.3828, lambdaR: 152.3555, lambdaB: 0.2418,
+        optVolPct: 18.1,
+        optWeights: [0.25, 0.50, 0.00, 0.25],
+        optLabel: 'HDFCBANK 25% • RELIANCE 50% • GOLDBEES 25%',
+        p1: { evals: 43, runtime: 0.1643, feasProb: 12.2870, condVar: 0.0496, status: 'Converged' },
+        p2: { evals: 300, runtime: 2.6274, feasProb: 20.6109, condVar: 0.0561, status: 'MAXFUN' }
+      },
+      6: {
+        id: 'E2', n: 6, qubits: 12, totalStates: 4096, feasibleCount: 22,
+        feasibleSharePct: 0.54, rTargetPct: -4.5718, lambdaR: 42.2510, lambdaB: 0.1850,
+        optVolPct: 16.4,
+        optWeights: [0.00, 0.25, 0.00, 0.25, 0.00, 0.50],
+        optLabel: 'RELIANCE 25% • BHARTIARTL 50% • GOLDBEES 25%',
+        p1: { evals: 50, runtime: 1.9715, feasProb: 9.7656, condVar: 0.0441, status: 'Converged' },
+        p2: { evals: 277, runtime: 30.0572, feasProb: 17.3614, condVar: 0.0460, status: 'Converged' }
+      },
+      8: {
+        id: 'E3', n: 8, qubits: 16, totalStates: 65536, feasibleCount: 24,
+        feasibleSharePct: 0.0366, rTargetPct: 4.3706, lambdaR: 1.8868, lambdaB: 0.1354,
+        optVolPct: 14.6,
+        optWeights: [0.00, 0.00, 0.00, 0.25, 0.00, 0.25, 0.50, 0.00],
+        optLabel: 'BHARTIARTL 25% • SUNPHARMA 50% • GOLDBEES 25%',
+        p1: { evals: 130, runtime: 77.6477, feasProb: 2.7192, condVar: 0.0343, status: 'Converged' },
+        p2: { evals: 300, runtime: 402.0852, feasProb: 3.1041, condVar: 0.0338, status: 'MAXFUN' }
+      },
+      9: {
+        id: 'E4', n: 9, qubits: 18, totalStates: 262144, feasibleCount: 31,
+        feasibleSharePct: 0.0118, rTargetPct: 3.5756, lambdaR: 3.7616, lambdaB: 0.1356,
+        optVolPct: 14.6,
+        optWeights: [0.00, 0.00, 0.00, 0.25, 0.00, 0.25, 0.50, 0.00, 0.00],
+        optLabel: 'BHARTIARTL 25% • SUNPHARMA 50% • GOLDBEES 25%',
+        p1: { evals: 41, runtime: 107.8107, feasProb: 3.7125, condVar: 0.0340, status: 'Converged' },
+        p2: { evals: 60, runtime: 448.3371, feasProb: 3.7099, condVar: 0.0340, status: 'MAXFUN' }
       }
-      document.body.removeChild(textarea);
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    }
-
-    function togglePaperModal() {
-      const modal = document.getElementById('paper-modal');
-      modal.classList.toggle('hidden');
-      modal.classList.toggle('flex');
-    }
-
-    // Close modal on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        const modal = document.getElementById('paper-modal');
-        if (!modal.classList.contains('hidden')) togglePaperModal();
-      }
-    });
-
-    // =========================================================================
-    // 2. WAVEFUNCTION COLLAPSE EASTER EGG
-    // =========================================================================
-    let isCollapsed = false;
-    function toggleWavefunction() {
-      isCollapsed = !isCollapsed;
-      const body = document.body;
-      const btnText = document.getElementById('state-ket');
-      if (isCollapsed) {
-        body.classList.add('collapsed-mode');
-        btnText.textContent = '|10110⟩ Collapsed';
-        showToast('Wavefunction collapsed to eigenstate |10110⟩ (Sharpe: 2.30)', '🎯');
-      } else {
-        body.classList.remove('collapsed-mode');
-        btnText.textContent = '|ψ⟩ Superposition';
-        showToast('Quantum superposition restored across 2⁵ basis states', '⚛️');
-      }
-    }
-
-    // =========================================================================
-    // 3. INTERACTIVE TERMINAL COMMANDS
-    // =========================================================================
-    const terminalResponses = {
-      help: 'Available commands: alpha, quantum, thesis, hindi_gpt, education, contact, clear',
-      alpha: 'WorldQuant BRAIN: Delay-1 alphas across 7 global regions | Ann. Returns: 16% & 11% | Max Sharpe: 2.30',
-      quantum: 'Term Paper: Markowitz QUBO -> Ising Hamiltonian solved via QAOA (p=1..6) & VQE ansätze.',
-      thesis: 'M.Sc. Thesis (IIT Delhi, Advisor: Dr. Saurabh B. Paul): Qwen-2.5-7B LoRA on Lok Sabha debates -> RBI LMPI.',
-      hindi_gpt: 'Built GPT-style decoder-only Transformer + Devanagari BPE tokenizer from scratch (1.74 BPC).',
-      education: 'IIT Delhi M.Sc. Econ (8.58) | IIT Madras BS Data Science (8.34) | KIIT B.Tech CSE (8.75)',
-      contact: 'Email: souvikganguly2034@gmail.com | GitHub: github.com/Wrick2034 | Phone: +91-9987886396'
     };
 
-    function execCmd(cmd) {
-      const clean = cmd.trim().toLowerCase();
-      const output = document.getElementById('terminal-output');
-      if (clean === 'clear') {
-        output.innerHTML = '<span class="text-quantum">→</span> Terminal cleared.';
-        return;
-      }
-      const reply = terminalResponses[clean] || `Command not found: "${clean}". Type "help" for available commands.`;
-      output.innerHTML = `<span class="text-quant">$ ${clean}</span><br><span class="text-slate-200">${reply}</span>`;
+    let currentUniverse = 4;
+    let currentDepth = 1;
+    let currentMetric = 'feasible';
+    let currentWeights = [...EXPERIMENTS[4].optWeights];
+
+    // =========================================================
+    // 2. UI STATE & ENCODING REGISTER UPDATES
+    // =========================================================
+    function weightToBits(w) {
+      if (w >= 0.75) return '11';
+      if (w >= 0.50) return '10';
+      if (w >= 0.25) return '01';
+      return '00';
     }
 
-    function runTerminalCommand() {
-      const input = document.getElementById('terminal-input');
-      if (input.value.trim()) {
-        execCmd(input.value);
-        input.value = '';
-      }
-    }
+    function renderAssetRegister() {
+      const container = document.getElementById('asset-register-list');
+      const exp = EXPERIMENTS[currentUniverse];
+      const assets = ALL_ASSETS.slice(0, exp.n);
+      container.innerHTML = '';
 
-    function handleTerminalKey(e) {
-      if (e.key === 'Enter') runTerminalCommand();
-    }
-
-    // =========================================================================
-    // 4. QUANTUM PORTFOLIO OPTIMIZER ENGINE (5-Qubit QAOA Simulation)
-    // =========================================================================
-    const assets = [
-      { qubit: 'q₀', name: 'Quant Stat-Arb Alpha', ticker: 'WQ-ALPHA', mu: 0.185, sigma: 0.082, color: '#00f5d4' },
-      { qubit: 'q₁', name: 'NIFTY 50 Equity Index', ticker: 'NIFTY50', mu: 0.132, sigma: 0.145, color: '#f59e0b' },
-      { qubit: 'q₂', name: 'US Tech Momentum', ticker: 'NDX-MOM', mu: 0.168, sigma: 0.175, color: '#818cf8' },
-      { qubit: 'q₃', name: 'India 10Y G-Sec Bonds', ticker: 'IN10Y', mu: 0.071, sigma: 0.038, color: '#34d399' },
-      { qubit: 'q₄', name: 'Sovereign Gold Hedge', ticker: 'GOLD', mu: 0.094, sigma: 0.095, color: '#fbbf24' }
-    ];
-
-    // Pairwise correlation matrix for realistic portfolio variance calculation
-    const corrMatrix = [
-      [1.00,  0.08,  0.12, -0.05,  0.04],
-      [0.08,  1.00,  0.55, -0.18, -0.10],
-      [0.12,  0.55,  1.00, -0.22, -0.08],
-      [-0.05, -0.18, -0.22, 1.00,  0.25],
-      [0.04, -0.10, -0.08,  0.25,  1.00]
-    ];
-
-    let targetBudget = 3;
-    let phaseNoise = 0.0;
-    let currentStates = [];
-
-    function setBudget(b) {
-      targetBudget = b;
-      document.querySelectorAll('.budget-btn').forEach(btn => {
-        btn.className = 'budget-btn px-2.5 py-1 rounded bg-surfaceLight text-slate-300 border border-white/10 cursor-pointer';
+      assets.forEach((asset, idx) => {
+        const w = currentWeights[idx] || 0;
+        const bits = weightToBits(w);
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/75 border border-slate-800/90 font-mono text-xs';
+        row.innerHTML = `
+          <div class="truncate pr-2">
+            <span class="text-slate-200 font-semibold">${asset.ticker.replace('.NS', '')}</span>
+            <span class="text-[10px] text-slate-500 ml-1">${asset.sector}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-[11px]">|${bits}⟩</span>
+            <button onclick="cycleAssetWeight(${idx})" class="w-14 text-right px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 font-semibold transition" title="Click to toggle discrete weight">
+              ${(w * 100).toFixed(0)}%
+            </button>
+          </div>
+        `;
+        container.appendChild(row);
       });
-      const active = document.getElementById(`budget-${b}`);
-      active.className = 'budget-btn px-2.5 py-1 rounded bg-quantum/20 text-quantum border border-quantum/50 font-bold cursor-pointer';
-      updateQuantumLab();
     }
 
-    function randomizeQuantumState() {
-      phaseNoise = (Math.random() - 0.5) * 0.25;
-      updateQuantumLab();
-      showToast('Applied variational parameter perturbation (Δγ, Δβ)', '⚛️');
+    function cycleAssetWeight(idx) {
+      const levels = [0, 0.25, 0.50, 0.75];
+      const cur = currentWeights[idx] || 0;
+      const next = levels[(levels.indexOf(cur) + 1) % levels.length];
+      currentWeights[idx] = next;
+      renderAssetRegister();
+      evaluateManualPortfolio();
     }
 
-    // Evaluate all 2^5 = 32 basis states |x₀x₁x₂x₃x₄⟩ under QUBO Hamiltonian
-    function computeQAOAStates() {
-      const lambda = parseFloat(document.getElementById('slider-lambda').value);
-      const beta = parseFloat(document.getElementById('slider-beta').value);
-      const depth = parseInt(document.getElementById('slider-depth').value);
+    function evaluateManualPortfolio() {
+      const exp = EXPERIMENTS[currentUniverse];
+      const assets = ALL_ASSETS.slice(0, exp.n);
+      const sumW = currentWeights.reduce((a, b) => a + b, 0);
+      const expRetPct = currentWeights.reduce((acc, w, i) => acc + w * assets[i].annRet * 100, 0);
+      const budgetPenalty = Math.pow(sumW - 1, 2);
+      const returnShortfall = Math.max(0, (exp.rTargetPct - expRetPct) / 100);
+      const returnPenalty = Math.pow(returnShortfall, 2);
+      const varApprox = currentWeights.reduce((acc, w, i) => acc + Math.pow(w * assets[i].vol, 2), 0) * 0.72;
+      const H = varApprox + exp.lambdaB * budgetPenalty + exp.lambdaR * returnPenalty;
 
-      document.getElementById('val-lambda').textContent = lambda.toFixed(2);
-      document.getElementById('val-beta').textContent = beta.toFixed(2) + 'π';
-      document.getElementById('val-depth').textContent = `p = ${depth}`;
-      document.getElementById('ticker-depth').textContent = `p=${depth}`;
+      const isBudgetOk = Math.abs(sumW - 1) < 1e-6;
+      const isReturnOk = expRetPct >= exp.rTargetPct - 1e-4;
+      const statusBadge = isBudgetOk && isReturnOk
+        ? '<span class="text-emerald-400 font-semibold">FEASIBLE ✓</span>'
+        : `<span class="text-rose-400 font-semibold">INFEASIBLE (${!isBudgetOk ? '∑w=' + sumW.toFixed(2) : 'Ret<' + exp.rTargetPct.toFixed(1) + '%'})</span>`;
 
-      const states = [];
-      let totalWeight = 0;
+      document.getElementById('shot-telemetry').innerHTML = `
+        Custom Register State: ${statusBadge} • E[R] = <span class="text-slate-200">${expRetPct.toFixed(2)}%</span> • Hamiltonian Energy H(w) = <span class="text-amber-300">${H.toFixed(4)}</span>
+      `;
+    }
 
-      for (let mask = 1; mask < 32; mask++) {
-        const bits = [];
-        let count = 0;
-        for (let i = 0; i < 5; i++) {
-          const bit = (mask >> (4 - i)) & 1;
-          bits.push(bit);
-          count += bit;
+    function selectUniverse(n) {
+      currentUniverse = n;
+      const exp = EXPERIMENTS[n];
+      currentWeights = [...exp.optWeights];
+
+      [4, 6, 8, 9].forEach(k => {
+        const btn = document.getElementById(`univ-btn-${k}`);
+        if (k === n) {
+          btn.className = 'univ-tab text-left p-3.5 rounded-xl border border-cyan-500 bg-cyan-500/10 transition';
+        } else {
+          btn.className = 'univ-tab text-left p-3.5 rounded-xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition';
         }
+      });
 
-        // Equal-weighted allocation among selected qubits
-        const w = 1.0 / count;
-        let portReturn = 0;
-        let portVar = 0;
-
-        for (let i = 0; i < 5; i++) {
-          if (!bits[i]) continue;
-          portReturn += w * assets[i].mu;
-          for (let j = 0; j < 5; j++) {
-            if (!bits[j]) continue;
-            portVar += w * w * assets[i].sigma * assets[j].sigma * corrMatrix[i][j];
-          }
-        }
-
-        const portVol = Math.sqrt(Math.max(portVar, 0.0001));
-        const sharpe = (portReturn - 0.045) / portVol;
-
-        // QUBO Cost Energy H_C (lower energy = better objective + budget penalty)
-        const penalty = 0.35 * Math.pow(count - targetBudget, 2);
-        const energy = lambda * (portVar * 8.5) - (1.15 - lambda * 0.5) * portReturn + penalty;
-
-        // Simulated QAOA interference amplitude squared |<x|ψ(γ,β)>|^2
-        const betaResonance = Math.sin(beta * Math.PI);
-        const effectiveTemp = (0.18 / Math.sqrt(depth)) * (1.25 - 0.5 * betaResonance);
-        const rawAmp = Math.exp(-energy / Math.max(effectiveTemp, 0.025)) * (1 + phaseNoise * Math.cos(mask));
-        const prob = Math.max(rawAmp, 0.0001);
-
-        totalWeight += prob;
-        states.push({
-          mask,
-          bitstring: `|${bits.join('')}⟩`,
-          bits,
-          count,
-          portReturn,
-          portVol,
-          sharpe,
-          energy,
-          prob
-        });
-      }
-
-      // Normalize probabilities so sum(|⟨x|ψ⟩|²) = 1
-      states.forEach(s => s.prob /= totalWeight);
-      states.sort((a, b) => b.prob - a.prob);
-      return states;
+      updateDashboardMetrics();
+      renderAssetRegister();
+      drawBenchmarkChart();
     }
 
-    function updateQuantumLab() {
-      currentStates = computeQAOAStates();
-      const topState = currentStates[0];
-
-      // Update KPIs & Optimal Bitstring
-      document.getElementById('optimal-bitstring').textContent = topState.bitstring;
-      document.getElementById('kpi-return').textContent = (topState.portReturn * 100).toFixed(1) + '%';
-      document.getElementById('kpi-risk').textContent = (topState.portVol * 100).toFixed(1) + '%';
-      document.getElementById('kpi-sharpe').textContent = topState.sharpe.toFixed(2);
-      document.getElementById('kpi-ground-prob').textContent = `P(${topState.bitstring}): ${(topState.prob * 100).toFixed(1)}%`;
-
-      // Update Hero Bloch Sphere Ket readout & vector angle
-      const amp = Math.sqrt(topState.prob).toFixed(2);
-      document.getElementById('ket-amplitudes').textContent = `|ψ⟩ = ${amp}${topState.bitstring} + ...`;
-      const angle = (1 - parseFloat(document.getElementById('slider-lambda').value) / 1.6) * Math.PI * 0.75;
-      const vx = 130 + 58 * Math.sin(angle);
-      const vy = 95 - 58 * Math.cos(angle);
-      const vLine = document.getElementById('state-vector-line');
-      const vDot = document.getElementById('state-vector-dot');
-      if (vLine && vDot) {
-        vLine.setAttribute('x2', vx.toFixed(1));
-        vLine.setAttribute('y2', vy.toFixed(1));
-        vDot.setAttribute('cx', vx.toFixed(1));
-        vDot.setAttribute('cy', vy.toFixed(1));
+    function setDepth(p) {
+      currentDepth = p;
+      const b1 = document.getElementById('depth-btn-1');
+      const b2 = document.getElementById('depth-btn-2');
+      if (p === 1) {
+        b1.className = 'py-2 px-3 rounded-lg border border-cyan-500 bg-cyan-500/15 font-mono text-xs text-white font-semibold transition';
+        b2.className = 'py-2 px-3 rounded-lg border border-slate-800 bg-slate-900/60 font-mono text-xs text-slate-400 hover:text-white transition';
+      } else {
+        b2.className = 'py-2 px-3 rounded-lg border border-cyan-500 bg-cyan-500/15 font-mono text-xs text-white font-semibold transition';
+        b1.className = 'py-2 px-3 rounded-lg border border-slate-800 bg-slate-900/60 font-mono text-xs text-slate-400 hover:text-white transition';
       }
-
-      // Render 5-Qubit Asset Register
-      const assetContainer = document.getElementById('asset-list');
-      assetContainer.innerHTML = assets.map((asset, idx) => {
-        const isSelected = topState.bits[idx] === 1;
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl border transition-all ${
-            isSelected
-              ? 'bg-quantum/10 border-quantum/40 text-white'
-              : 'bg-void/50 border-white/5 text-slate-400'
-          }">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2 py-0.5 rounded font-mono text-xs font-bold ${
-                isSelected ? 'bg-quantum text-void' : 'bg-surfaceLight text-slate-400'
-              }">${asset.qubit}=|${topState.bits[idx]}⟩</span>
-              <div>
-                <div class="text-xs font-semibold">${asset.name}</div>
-                <div class="text-[10px] font-mono text-slate-400">μ: ${(asset.mu * 100).toFixed(1)}% · σ: ${(asset.sigma * 100).toFixed(1)}%</div>
-              </div>
-            </div>
-            <span class="font-mono text-xs font-semibold ${isSelected ? 'text-quantum' : 'text-slate-600'}">
-              ${isSelected ? 'ALLOCATED' : '0%'}
-            </span>
-          </div>
-        `;
-      }).join('');
-
-      // Render Top 5 QAOA Measurement Histogram Bars
-      const histContainer = document.getElementById('histogram-bars');
-      const top5 = currentStates.slice(0, 5);
-      const maxProb = top5[0].prob;
-      histContainer.innerHTML = top5.map((st, idx) => {
-        const pct = (st.prob * 100).toFixed(1);
-        const barWidth = Math.max((st.prob / maxProb) * 100, 6);
-        const isBest = idx === 0;
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs font-mono">
-              <span class="${isBest ? 'text-quantum font-bold' : 'text-slate-300'}">
-                ${st.bitstring} <span class="text-slate-500 text-[11px]">(Sharpe: ${st.sharpe.toFixed(2)}, μ: ${(st.portReturn*100).toFixed(1)}%)</span>
-              </span>
-              <span class="${isBest ? 'text-quantum font-bold' : 'text-slate-400'}">${pct}%</span>
-            </div>
-            <div class="w-full h-2.5 bg-void rounded-full overflow-hidden border border-white/5">
-              <div class="h-full rounded-full transition-all duration-300 ${
-                isBest ? 'bg-gradient-to-r from-quantum to-emerald-400' : 'bg-quant/70'
-              }" style="width: ${barWidth}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      drawFrontierCanvas();
+      updateDashboardMetrics();
+      drawBenchmarkChart();
     }
 
-    // Monte Carlo Wavefunction Collapse Shot
-    function sampleQuantumShot() {
-      const r = Math.random();
-      let cumulative = 0;
-      let measured = currentStates[0];
-      for (const st of currentStates) {
-        cumulative += st.prob;
-        if (r <= cumulative) {
-          measured = st;
-          break;
-        }
-      }
-      showToast(`Measured eigenstate ${measured.bitstring} → Return ${(measured.portReturn*100).toFixed(1)}%, Sharpe ${measured.sharpe.toFixed(2)}`, '🎲');
+    function setChartMetric(metric) {
+      currentMetric = metric;
+      ['feasible', 'runtime', 'sparsity'].forEach(m => {
+        const btn = document.getElementById(`metric-btn-${m}`);
+        btn.className = m === metric
+          ? 'px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 transition'
+          : 'px-2.5 py-1 rounded text-slate-400 hover:text-white transition';
+      });
+      drawBenchmarkChart();
     }
 
-    // =========================================================================
-    // 5. EFFICIENT FRONTIER & QUANTUM CLOUD CANVAS RENDERER
-    // =========================================================================
-    function drawFrontierCanvas() {
-      const canvas = document.getElementById('frontier-canvas');
-      if (!canvas) return;
+    function updateDashboardMetrics() {
+      const exp = EXPERIMENTS[currentUniverse];
+      const run = currentDepth === 1 ? exp.p1 : exp.p2;
+      const gamma = parseFloat(document.getElementById('gamma-slider').value);
+      const beta = parseFloat(document.getElementById('beta-slider').value);
+
+      // Angle modulation around COBYLA optimum
+      const angleFactor = 0.72 + 0.28 * Math.sin(gamma * 1.4) * Math.sin(beta * 2.1);
+      const effectiveFeas = Math.max(exp.feasibleSharePct, run.feasProb * Math.max(0.45, angleFactor));
+
+      document.getElementById('sim-qubit-badge').textContent = `2n = ${exp.qubits} Qubits`;
+      document.getElementById('disp-lambda-r').textContent = exp.lambdaR.toFixed(4);
+      document.getElementById('disp-lambda-b').textContent = exp.lambdaB.toFixed(4);
+      document.getElementById('disp-r-target').textContent = `${exp.rTargetPct.toFixed(4)}%`;
+
+      const statusEl = document.getElementById('depth-status-tag');
+      statusEl.textContent = `COBYLA: ${run.status}`;
+      statusEl.className = run.status === 'Converged' ? 'text-emerald-400' : 'text-amber-400';
+
+      document.getElementById('stat-opt-vol').textContent = `${exp.optVolPct.toFixed(1)}%`;
+      document.getElementById('stat-qaoa-feas').textContent = `${effectiveFeas.toFixed(2)}%`;
+      document.getElementById('stat-uniform-base').textContent = `vs ${exp.feasibleSharePct}% uniform`;
+      document.getElementById('stat-runtime').textContent = `${run.runtime.toFixed(4)}s`;
+      document.getElementById('stat-evals').textContent = `${run.evals} COBYLA evals`;
+      document.getElementById('stat-cond-var').textContent = run.condVar.toFixed(4);
+      document.getElementById('exact-opt-allocation').textContent = exp.optLabel;
+    }
+
+    // =========================================================
+    // 3. BENCHMARK CHART RENDERER (SLIDES 10, 13, 16)
+    // =========================================================
+    function drawBenchmarkChart() {
+      const canvas = document.getElementById('benchmark-canvas');
+      const ctx = canvas.getContext('2d');
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
-
-      const ctx = canvas.getContext('2d');
       ctx.scale(dpr, dpr);
-      const w = rect.width;
-      const h = rect.height;
 
-      ctx.clearRect(0, 0, w, h);
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
 
-      const padLeft = 42;
-      const padRight = 18;
-      const padTop = 18;
-      const padBottom = 28;
-      const plotW = w - padLeft - padRight;
-      const plotH = h - padTop - padBottom;
+      const pad = { top: 28, right: 24, bottom: 38, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
 
-      // Grid lines & Axes
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+      const keys = [4, 6, 8, 9];
+      const groupW = plotW / keys.length;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
       ctx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
-        const y = padTop + (plotH / 4) * i;
+        const y = pad.top + (plotH * i) / 4;
         ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(w - padRight, y);
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(W - pad.right, y);
         ctx.stroke();
       }
 
-      // Axis Labels
-      ctx.fillStyle = '#64748b';
-      ctx.font = '10px JetBrains Mono';
-      ctx.fillText('Return μ', 6, padTop + 8);
-      ctx.fillText('Volatility σ →', w - 82, h - 8);
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#94a3b8';
 
-      // Map Vol [0.03, 0.18] -> X, Return [0.06, 0.20] -> Y
-      const mapX = (vol) => padLeft + Math.min(Math.max((vol - 0.03) / 0.15, 0), 1) * plotW;
-      const mapY = (ret) => padTop + plotH - Math.min(Math.max((ret - 0.06) / 0.14, 0), 1) * plotH;
-
-      // Draw theoretical Markowitz Efficient Frontier curve
-      ctx.beginPath();
-      ctx.strokeStyle = 'rgba(0, 245, 212, 0.28)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([4, 4]);
-      for (let step = 0; step <= 30; step++) {
-        const t = step / 30;
-        const curveVol = 0.038 + t * 0.125;
-        const curveRet = 0.072 + Math.sqrt(t) * 0.118;
-        const cx = mapX(curveVol);
-        const cy = mapY(curveRet);
-        if (step === 0) ctx.moveTo(cx, cy);
-        else ctx.lineTo(cx, cy);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Plot all 31 candidate basis states
-      currentStates.forEach((st, idx) => {
-        const x = mapX(st.portVol);
-        const y = mapY(st.portReturn);
-        const isBest = idx === 0;
-        const radius = isBest ? 8 : Math.max(3, Math.sqrt(st.prob) * 16);
-
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        if (isBest) {
-          ctx.fillStyle = '#00f5d4';
-          ctx.shadowColor = '#00f5d4';
-          ctx.shadowBlur = 14;
-        } else {
-          ctx.fillStyle = `rgba(245, 158, 11, ${Math.min(0.25 + st.prob * 2.5, 0.85)})`;
-          ctx.shadowBlur = 0;
+      if (currentMetric === 'feasible') {
+        const maxVal = 24;
+        for (let i = 0; i <= 4; i++) {
+          const val = maxVal - (maxVal * i) / 4;
+          ctx.fillText(val.toFixed(0) + '%', pad.left - 8, pad.top + (plotH * i) / 4 + 4);
         }
-        ctx.fill();
-        ctx.shadowBlur = 0;
 
-        if (isBest) {
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 11px JetBrains Mono';
-          ctx.fillText(`${st.bitstring} (SR ${st.sharpe.toFixed(2)})`, Math.min(x + 11, w - 125), Math.max(y - 6, 16));
-        }
-      });
-    }
+        keys.forEach((k, idx) => {
+          const exp = EXPERIMENTS[k];
+          const cx = pad.left + groupW * idx + groupW / 2;
+          const bw = Math.min(26, groupW * 0.24);
 
-    // =========================================================================
-    // 6. PROJECT FILTERING
-    // =========================================================================
-    function filterProjects(category) {
-      document.querySelectorAll('.proj-filter').forEach(btn => {
-        btn.className = 'proj-filter px-3 py-1.5 rounded-lg glass-card text-slate-300 hover:text-quantum cursor-pointer';
-      });
-      event.target.className = 'proj-filter active px-3 py-1.5 rounded-lg bg-quantum text-void font-bold cursor-pointer';
+          const h1 = (exp.p1.feasProb / maxVal) * plotH;
+          const h2 = (exp.p2.feasProb / maxVal) * plotH;
+          const hU = (exp.feasibleSharePct / maxVal) * plotH;
 
-      document.querySelectorAll('.project-card').forEach(card => {
-        const cats = card.getAttribute('data-category');
-        if (category === 'all' || cats.includes(category)) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    // =========================================================================
-    // 7. HERO INTERACTIVE QUANTUM PARTICLE WAVE CANVAS
-    // =========================================================================
-    function initHeroCanvas() {
-      const canvas = document.getElementById('hero-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let width, height, particles;
-      const mouse = { x: -9999, y: -9999 };
-
-      function resize() {
-        width = canvas.width = canvas.offsetWidth;
-        height = canvas.height = canvas.offsetHeight;
-        const count = Math.min(Math.floor((width * height) / 16000), 65);
-        particles = Array.from({ length: count }, (_, i) => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          radius: Math.random() * 1.8 + 1,
-          isQuantum: i % 3 !== 0
-        }));
-      }
-
-      canvas.addEventListener('mousemove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-      });
-
-      canvas.addEventListener('mouseleave', () => {
-        mouse.x = -9999;
-        mouse.y = -9999;
-      });
-
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-
-          // Subtle mouse entanglement attraction
-          const dxMouse = mouse.x - p.x;
-          const dyMouse = mouse.y - p.y;
-          const distMouse = Math.hypot(dxMouse, dyMouse);
-          if (distMouse < 160) {
-            p.x += dxMouse * 0.008;
-            p.y += dyMouse * 0.008;
+          // Highlight active universe
+          if (k === currentUniverse) {
+            ctx.fillStyle = 'rgba(6, 182, 212, 0.08)';
+            ctx.fillRect(pad.left + groupW * idx + 4, pad.top, groupW - 8, plotH);
           }
 
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = p.isQuantum ? 'rgba(0, 245, 212, 0.55)' : 'rgba(245, 158, 11, 0.5)';
-          ctx.fill();
+          // p=1 bar
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(cx - bw - 2, pad.top + plotH - h1, bw, h1);
 
-          // Entanglement edges between nearby nodes
-          for (let j = i + 1; j < particles.length; j++) {
-            const p2 = particles[j];
-            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-            if (dist < 125) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(0, 245, 212, ${(1 - dist / 125) * 0.16})`;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
+          // p=2 bar
+          ctx.fillStyle = '#fb7185';
+          ctx.fillRect(cx + 2, pad.top + plotH - h2, bw, h2);
+
+          // Uniform baseline tick
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx - bw - 5, pad.top + plotH - hU);
+          ctx.lineTo(cx + bw + 5, pad.top + plotH - hU);
+          ctx.stroke();
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${k} Assets`, cx, H - 14);
+        });
+
+        // Legend
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(pad.left, 8, 10, 10);
+        ctx.fillStyle = '#cbd5e1'; ctx.fillText('QAOA p=1', pad.left + 15, 17);
+        ctx.fillStyle = '#fb7185'; ctx.fillRect(pad.left + 92, 8, 10, 10);
+        ctx.fillStyle = '#cbd5e1'; ctx.fillText('QAOA p=2', pad.left + 107, 17);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(pad.left + 184, 12, 12, 2);
+        ctx.fillStyle = '#cbd5e1'; ctx.fillText('Uniform Baseline', pad.left + 201, 17);
+
+      } else if (currentMetric === 'runtime') {
+        // Log10 scale from 10^-1 (0.1s) to 10^3 (1000s)
+        const minLog = -1;
+        const maxLog = 3;
+        for (let i = 0; i <= 4; i++) {
+          const expVal = maxLog - i;
+          ctx.fillText(`10^${expVal}s`, pad.left - 8, pad.top + (plotH * i) / 4 + 4);
+        }
+
+        keys.forEach((k, idx) => {
+          const exp = EXPERIMENTS[k];
+          const cx = pad.left + groupW * idx + groupW / 2;
+          const bw = Math.min(26, groupW * 0.24);
+
+          const norm1 = (Math.log10(exp.p1.runtime) - minLog) / (maxLog - minLog);
+          const norm2 = (Math.log10(exp.p2.runtime) - minLog) / (maxLog - minLog);
+          const h1 = Math.max(4, norm1 * plotH);
+          const h2 = Math.max(4, norm2 * plotH);
+
+          if (k === currentUniverse) {
+            ctx.fillStyle = 'rgba(6, 182, 212, 0.08)';
+            ctx.fillRect(pad.left + groupW * idx + 4, pad.top, groupW - 8, plotH);
+          }
+
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(cx - bw - 2, pad.top + plotH - h1, bw, h1);
+
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(cx + 2, pad.top + plotH - h2, bw, h2);
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${k} Assets`, cx, H - 14);
+        });
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(pad.left, 8, 10, 10);
+        ctx.fillStyle = '#cbd5e1'; ctx.fillText('CPU Sim p=1 (s)', pad.left + 15, 17);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(pad.left + 135, 8, 10, 10);
+        ctx.fillStyle = '#cbd5e1'; ctx.fillText('CPU Sim p=2 (s)', pad.left + 150, 17);
+
+      } else {
+        // Feasible share sparsity (%)
+        const maxVal = 5;
+        for (let i = 0; i <= 4; i++) {
+          const val = maxVal - (maxVal * i) / 4;
+          ctx.fillText(val.toFixed(1) + '%', pad.left - 8, pad.top + (plotH * i) / 4 + 4);
+        }
+
+        keys.forEach((k, idx) => {
+          const exp = EXPERIMENTS[k];
+          const cx = pad.left + groupW * idx + groupW / 2;
+          const bw = Math.min(36, groupW * 0.35);
+          const h = Math.max(3, (exp.feasibleSharePct / maxVal) * plotH);
+
+          if (k === currentUniverse) {
+            ctx.fillStyle = 'rgba(6, 182, 212, 0.08)';
+            ctx.fillRect(pad.left + groupW * idx + 4, pad.top, groupW - 8, plotH);
+          }
+
+          ctx.fillStyle = '#8b5cf6';
+          ctx.fillRect(cx - bw / 2, pad.top + plotH - h, bw, h);
+
+          ctx.fillStyle = '#c4b5fd';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${exp.feasibleSharePct}%`, cx, pad.top + plotH - h - 6);
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillText(`${k} Assets`, cx, H - 14);
+        });
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#8b5cf6'; ctx.fillRect(pad.left, 8, 10, 10);
+        ctx.fillStyle = '#cbd5e1'; ctx.fillText('Exact Feasible Region Share (% of 4^n states)', pad.left + 15, 17);
+      }
+    }
+
+    // =========================================================
+    // 4. SIMULATE QUANTUM MEASUREMENT SHOT
+    // =========================================================
+    document.getElementById('measure-btn').addEventListener('click', () => {
+      const exp = EXPERIMENTS[currentUniverse];
+      const run = currentDepth === 1 ? exp.p1 : exp.p2;
+      const assets = ALL_ASSETS.slice(0, exp.n);
+
+      // Sample with QAOA-amplified feasibility probability
+      const sampleFeasible = Math.random() * 100 < run.feasProb;
+      let sampledWeights = new Array(exp.n).fill(0);
+
+      if (sampleFeasible) {
+        if (Math.random() < 0.45) {
+          sampledWeights = [...exp.optWeights];
+        } else {
+          // Construct valid discrete allocation summing to 1.0
+          let rem = 4; // units of 0.25
+          while (rem > 0) {
+            const idx = Math.floor(Math.random() * exp.n);
+            if (sampledWeights[idx] < 0.75) {
+              sampledWeights[idx] += 0.25;
+              rem--;
             }
           }
         }
-        requestAnimationFrame(animate);
+      } else {
+        for (let i = 0; i < exp.n; i++) {
+          sampledWeights[i] = [0, 0.25, 0.50, 0.75][Math.floor(Math.random() * 4)];
+        }
       }
 
-      window.addEventListener('resize', () => {
-        resize();
-        drawFrontierCanvas();
-      });
+      currentWeights = sampledWeights;
+      renderAssetRegister();
 
-      resize();
-      animate();
+      const bitstring = sampledWeights.map(weightToBits).join('');
+      const sumW = sampledWeights.reduce((a, b) => a + b, 0);
+      const expRetPct = sampledWeights.reduce((acc, w, i) => acc + w * assets[i].annRet * 100, 0);
+      const isFeasible = Math.abs(sumW - 1) < 1e-6 && expRetPct >= exp.rTargetPct;
+
+      document.getElementById('shot-telemetry').innerHTML = `
+        Measured Bitstring <span class="text-cyan-300">|${bitstring}⟩</span> → ∑wᵢ = ${sumW.toFixed(2)}, E[R] = ${expRetPct.toFixed(2)}% •
+        ${isFeasible
+          ? '<span class="text-emerald-400 font-semibold">FEASIBLE PORTFOLIO SAMPLED ✓</span>'
+          : '<span class="text-rose-400 font-semibold">PENALIZED INFEASIBLE STATE ✕</span>'}
+      `;
+    });
+
+    document.getElementById('snap-optimal-btn').addEventListener('click', () => {
+      const exp = EXPERIMENTS[currentUniverse];
+      currentWeights = [...exp.optWeights];
+      renderAssetRegister();
+      const bitstring = currentWeights.map(weightToBits).join('');
+      document.getElementById('shot-telemetry').innerHTML = `
+        Ground State <span class="text-emerald-300">|${bitstring}⟩</span> loaded → Exact Classical Optimum (${exp.optLabel}) • Volatility = <span class="text-emerald-400">${exp.optVolPct}%</span>
+      `;
+    });
+
+    document.getElementById('gamma-slider').addEventListener('input', (e) => {
+      document.getElementById('gamma-val').textContent = `${parseFloat(e.target.value).toFixed(2)} rad`;
+      updateDashboardMetrics();
+    });
+
+    document.getElementById('beta-slider').addEventListener('input', (e) => {
+      document.getElementById('beta-val').textContent = `${parseFloat(e.target.value).toFixed(2)} rad`;
+      updateDashboardMetrics();
+    });
+
+    // =========================================================
+    // 5. INTERACTIVE TERMINAL LOGIC
+    // =========================================================
+    const COMMANDS = {
+      help: 'Available commands: <span class="text-cyan-400">quantum</span>, <span class="text-emerald-400">alpha</span>, <span class="text-violet-400">thesis</span>, <span class="text-amber-400">hindi_gpt</span>, <span class="text-slate-200">skills</span>, <span class="text-slate-200">contact</span>, <span class="text-slate-200">clear</span>',
+      quantum: 'IIT Delhi Term Paper (Nov 2026): Benchmarked QAOA (p=1,2) vs Exact Enumeration & SciPy/HiGHS MILP on up to 9 NSE assets (18 qubits, 262,144 states). Verified calibrated penalty Hamiltonians.',
+      alpha: 'WorldQuant Quantitative Research Consultant (2023–Present): Built global multi-asset alphas achieving 11%–16% annualized returns with Delay-1 Sharpe ratios up to 2.30.',
+      thesis: 'M.Sc. Thesis (Advisor: Dr. Saurabh B. Paul): Fine-tuning Qwen-2.5-7B with LoRA on Lok Sabha debates (2019–2026) to build a Legislative Monetary Pressure Index (LMPI) for RBI policy analysis.',
+      hindi_gpt: 'Built a decoder-only GPT Transformer & custom Devanagari BPE tokenizer from scratch in PyTorch, achieving 1.74 Bits-Per-Character.',
+      skills: 'Python, C++, C, SQL, Java, Bash | PyTorch, Hugging Face, LoRA, Statsmodels, SciPy/HiGHS, QAOA Statevector Simulation, AWS, Azure.',
+      contact: 'Email: souvikganguly2034@gmail.com | Phone: +91-9987886396 | GitHub: github.com/Wrick2034'
+    };
+
+    function runCommand(cmdRaw) {
+      const cmd = cmdRaw.trim().toLowerCase();
+      const out = document.getElementById('terminal-output');
+      if (cmd === 'clear') {
+        out.innerHTML = '';
+        return;
+      }
+      const response = COMMANDS[cmd] || `Command not found: "${cmd}". Type <span class="text-emerald-400">help</span> for available commands.`;
+      const block = document.createElement('div');
+      block.className = 'border-l-2 border-cyan-500/50 pl-3 py-0.5';
+      block.innerHTML = `<span class="text-emerald-400">$ ${cmd}</span><br/><span class="text-slate-300">${response}</span>`;
+      out.appendChild(block);
+      out.scrollTop = out.scrollHeight;
     }
 
-    // Boot everything on page load
-    window.addEventListener('DOMContentLoaded', () => {
-      initHeroCanvas();
-      updateQuantumLab();
+    document.getElementById('terminal-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('terminal-input');
+      if (input.value.trim()) {
+        runCommand(input.value);
+        input.value = '';
+      }
     });
+
+    // =========================================================
+    // 6. WAVEFUNCTION COLLAPSE TOGGLE & MODAL
+    // =========================================================
+    let isCollapsed = false;
+    document.getElementById('wavefunction-btn').addEventListener('click', () => {
+      isCollapsed = !isCollapsed;
+      document.body.classList.toggle('collapsed-mode', isCollapsed);
+      const label = document.getElementById('wf-label');
+      const dot = document.getElementById('wf-dot');
+      if (isCollapsed) {
+        label.textContent = '|01100001⟩ Collapsed';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else {
+        label.textContent = '|ψ⟩ Superposition';
+        dot.className = 'w-2 h-2 rounded-full bg-violet-400 animate-pulse';
+      }
+    });
+
+    const modal = document.getElementById('paper-modal');
+    document.getElementById('toggle-paper-modal').addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('close-paper-modal').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    // =========================================================
+    // 7. AMBIENT QUANTUM ENTANGLEMENT PARTICLE BACKGROUND
+    // =========================================================
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let particles = [];
+
+    function initParticles() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      const count = Math.min(45, Math.floor(window.innerWidth / 30));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.8
+      }));
+    }
+
+    function animateParticles() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > bgCanvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > bgCanvas.height) p.vy *= -1;
+
+        bgCtx.fillStyle = 'rgba(6, 182, 212, 0.5)';
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 130) {
+            bgCtx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 130) * 0.18})`;
+            bgCtx.lineWidth = 1;
+            bgCtx.beginPath();
+            bgCtx.moveTo(p.x, p.y);
+            bgCtx.lineTo(p2.x, p2.y);
+            bgCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', () => {
+      initParticles();
+      drawBenchmarkChart();
+    });
+
+    // Boot
+    initParticles();
+    animateParticles();
+    selectUniverse(4);
   </script>
 </body>
 </html>
